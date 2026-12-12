@@ -1143,3 +1143,25 @@ body{
         opacity 0.3s ease-out 0.2s,
         transform 0.45s ease-out 0.2s;
 }
+
+/* ===== ツカサ電気：電源ボタン ===== */
+
+.brand-card.layer-card .tsukasa-power {
+    transform-origin: 19.6667% 89.375%;
+    transform: scale(1.2);
+    opacity: 0;
+
+    transition:
+        opacity 0.3s ease-out,
+        transform 0s linear 0.35s;
+}
+
+.brand-card.layer-card:hover .tsukasa-power,
+.brand-card.layer-card:focus-within .tsukasa-power {
+    opacity: 1;
+    transform: scale(1);
+
+    transition:
+        opacity 0.2s ease-out 0.2s,
+        transform 0.45s cubic-bezier(0.2, 0.8, 0.35, 1.5) 0.2s;
+}

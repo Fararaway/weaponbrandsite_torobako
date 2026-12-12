@@ -1120,3 +1120,26 @@ body{
     --angle: -10deg;
     --delay: 0.2s;
 }
+
+/* キャンパス：2_2の回転終了時のズレ対策 */
+
+.brand-card.layer-card .campus3 {
+    transform-origin: 50% 78.625%;
+    transform: translate3d(0, 0, 0) rotate(-10deg);
+
+    will-change: transform, opacity;
+
+    transition:
+        opacity 0.3s ease-out,
+        transform 0s linear 0.35s;
+}
+
+.brand-card.layer-card:hover .campus3,
+.brand-card.layer-card:focus-within .campus3 {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+
+    transition:
+        opacity 0.3s ease-out 0.2s,
+        transform 0.45s ease-out 0.2s;
+}

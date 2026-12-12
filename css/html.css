@@ -934,7 +934,7 @@ body{
 /* メーターの針 */
 
 .brand-card.layer-card .meter-needle {
-    transform-origin: 17.83% 89.25%;
+    transform-origin: 32.25% 89.1875%;
     transform: rotate(-90deg);
     transition: transform 0.5s ease-out;
 }
@@ -945,4 +945,178 @@ body{
 .brand-card.layer-card:focus-within .meter-needle {
     transform: rotate(0deg);
     transition-delay: 0.2s;
+}
+
+/* ===== ヌリオン：コンパス ===== */
+
+.layer-card .nurion-compass {
+    transform: translateY(10px);
+}
+
+.layer-card:hover .nurion-compass,
+.layer-card:focus-within .nurion-compass {
+    transition-delay: 0.1s;
+}
+
+/* コンパス内部の画像を重ねる */
+
+.brand-card.layer-card .compass-part {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+/* 方位磁針 */
+
+.brand-card.layer-card .compass-needle {
+    transform-origin: 14.25% 79.625%;
+    transform: rotate(60deg);
+}
+
+/* hover時の回転 */
+
+.brand-card.layer-card:hover .compass-needle,
+.brand-card.layer-card:focus-within .compass-needle {
+    animation: compass-rotate 0.7s ease-out 0.1s both;
+}
+
+/* 方位磁針 */
+
+.brand-card.layer-card .compass-needle {
+    transform-origin: 14.25% 79.625%;
+    transform: rotate(60deg);
+
+    /* フェードアウト完了後に角度を戻す */
+    transition: transform 0s linear 0.35s;
+}
+
+/* hover時の回転 */
+
+.brand-card.layer-card:hover .compass-needle,
+.brand-card.layer-card:focus-within .compass-needle {
+    transform: rotate(0deg);
+
+    transition: transform 0.7s
+                cubic-bezier(0.2, 0.8, 0.4, 2)
+                0.1s;
+}
+
+/* ===== フカヒレ：泡の浮上演出 ===== */
+
+.brand-card.layer-card .fukahire-bubble {
+    opacity: 0;
+
+    transform:
+        translate(var(--x), var(--y))
+        scale(0.8);
+
+    transition:
+        opacity 0.2s ease-out,
+        transform 0s linear 0.2s;
+}
+
+.brand-card.layer-card:hover .fukahire-bubble,
+.brand-card.layer-card:focus-within .fukahire-bubble {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+
+    transition:
+        opacity 0.3s ease-out var(--delay),
+        transform var(--dur) ease-out var(--delay);
+}
+
+
+/* 泡ごとの設定 */
+
+.brand12 .bubble1 {
+    transform-origin: 23.33% 13.875%;
+    --x: -3px;
+    --y: 25px;
+    --dur: 0.55s;
+    --delay: 0.22s;
+}
+
+.brand12 .bubble2 {
+    transform-origin: 82.67% 16.625%;
+    --x: 4px;
+    --y: 30px;
+    --dur: 0.65s;
+    --delay: 0.19s;
+}
+
+.brand12 .bubble3 {
+    transform-origin: 15.5% 24.875%;
+    --x: 3px;
+    --y: 24px;
+    --dur: 0.60s;
+    --delay: 0.14s;
+}
+
+.brand12 .bubble4 {
+    transform-origin: 84.5% 26.5%;
+    --x: -3px;
+    --y: 20px;
+    --dur: 0.45s;
+    --delay: 0.08s;
+}
+
+.brand12 .bubble5 {
+    transform-origin: 20.83% 33.1875%;
+    --x: -2px;
+    --y: 16px;
+    --dur: 0.40s;
+    --delay: 0.05s;
+}
+
+/* ===== キャンパス：回転演出 ===== */
+
+.brand-card.layer-card .campus-rotate {
+    opacity: 0;
+    transform: rotate(var(--angle));
+
+    /* 透明になってから回転をリセット */
+    transition:
+        opacity 0.3s ease-out,
+        transform 0s linear 0.35s;
+}
+
+.brand-card.layer-card:hover .campus-rotate,
+.brand-card.layer-card:focus-within .campus-rotate {
+    opacity: 1;
+    transform: rotate(0deg);
+
+    transition:
+        opacity 0.3s ease-out var(--delay),
+        transform 0.45s ease-out var(--delay);
+}
+
+
+/* 1_2：右回転 */
+
+.brand8 .campus1 {
+    transform-origin: 21.75% 12.875%;
+    --angle: -15deg;
+    --delay: 0.1s;
+}
+
+
+/* 1_3：左回転 */
+
+.brand8 .campus2 {
+    transform-origin: 82% 16.9375%;
+    --angle: 15deg;
+    --delay: 0.15s;
+}
+
+
+/* 2_2：右回転 */
+
+.brand8 .campus3 {
+    transform-origin: 50% 78.625%;
+    --angle: -10deg;
+    --delay: 0.2s;
 }

@@ -20,11 +20,10 @@ body {
         rgba(229, 226, 255, 0.5)
         ),
         url("../images/TP_background.png");
-    background-size: 2000px auto;
-    background-position: center top;
+    background-size: cover;
     background-repeat: no-repeat;
+    background-position: center;
     background-attachment: fixed;
-    padding: 20px;
 
 }
 

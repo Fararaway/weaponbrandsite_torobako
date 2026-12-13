@@ -1258,3 +1258,47 @@ body{
     --bottom: 78.5%;
     --delay: 0.12s;
 }
+
+/* ===== ハイドロ：機械式パネル ===== */
+
+.brand-card.brand3.layer-card .deco1 {
+    transform: translateY(-16%);
+}
+
+.brand-card.brand3.layer-card .deco2 {
+    transform: translateY(14%);
+}
+
+/* 非表示時 */
+
+.brand-card.brand3.layer-card .card-decoration {
+    opacity: 0;
+
+    transition:
+        opacity 0.25s ease-out,
+        transform 0s linear 0.3s;
+}
+
+/* 上部パネル */
+
+.brand-card.brand3.layer-card:hover .deco1,
+.brand-card.brand3.layer-card:focus-within .deco1 {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition:
+        opacity 0.08s linear,
+        transform 0.25s cubic-bezier(0.5, 0, 0.85, 1);
+}
+
+/* 下部パネル */
+
+.brand-card.brand3.layer-card:hover .deco2,
+.brand-card.brand3.layer-card:focus-within .deco2 {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition:
+        opacity 0.08s linear 0.08s,
+        transform 0.28s cubic-bezier(0.5, 0, 0.85, 1) 0.08s;
+}

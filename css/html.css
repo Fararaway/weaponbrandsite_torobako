@@ -1320,3 +1320,32 @@ body{
 
     transition-delay: var(--delay, 0s);
 }
+
+/* ===== ペトロ：斜めグラデーション演出 ===== */
+
+.brand-card.layer-card .petro-dots {
+    opacity: 0;
+    transform: none;
+
+    mask-image: linear-gradient(
+        135deg,
+        #000 42%,
+        transparent 58%
+    );
+
+    mask-size: 250% 250%;
+    mask-repeat: no-repeat;
+    mask-position: 100% 100%;
+
+    transition:
+        opacity 0.3s ease-out,
+        mask-position 0.5s ease-out;
+}
+
+.brand-card.layer-card:hover .petro-dots,
+.brand-card.layer-card:focus-within .petro-dots {
+    opacity: 1;
+    transform: none;
+
+    mask-position: 0% 0%;
+}

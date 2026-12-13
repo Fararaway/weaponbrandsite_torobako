@@ -1080,5 +1080,92 @@
 				</details>
 			</section>
 		</main>
+        <script>
+    /* ===== スマホ：画面中央のカードを自動で演出 ===== */
+
+    const cards = document.querySelectorAll('.brand-card.layer-card');
+
+    /* スマホ判定：画面幅768px以下、ホバー操作なし */
+    const mobile = window.matchMedia(
+        '(max-width: 768px) and (hover: none)'
+    );
+
+    let activeCard = null;
+    let ticking = false;
+
+    function updateActiveCard() {
+        ticking = false;
+
+        document.documentElement.classList.toggle(
+            'scroll-card-mode', mobile.matches
+        );
+
+        /* PCでは自動演出を無効化 */
+        if (!mobile.matches) {
+            cards.forEach(card => {
+                card.classList.remove('is-scroll-active');
+            });
+
+            activeCard = null;
+            return;
+        }
+
+        /* 画面の中央位置 */
+        const center = window.innerHeight * 0.5;
+
+        let nearestCard = null;
+        let nearestDistance = Infinity;
+
+        cards.forEach(card => {
+            const rect = card.getBoundingClientRect();
+
+            /* カード自体の中央位置 */
+            const cardCenter = (rect.top + rect.bottom) / 2;
+
+            const distance = Math.abs(cardCenter - center);
+
+            /* 画面中央に重なっているカードを選択 */
+            if (
+                rect.top <= center &&
+                rect.bottom >= center &&
+                distance < nearestDistance
+            ) {
+                nearestDistance = distance;
+                nearestCard = card;
+            }
+        });
+
+        /* 対象カードが変わった時だけ更新 */
+        if (nearestCard !== activeCard) {
+            if (activeCard) {
+                activeCard.classList.remove('is-scroll-active');
+            }
+
+            if (nearestCard) {
+                nearestCard.classList.add('is-scroll-active');
+            }
+
+            activeCard = nearestCard;
+        }
+    }
+
+    /* スクロール時の処理負荷を抑える */
+    function requestUpdate() {
+        if (!ticking) {
+            requestAnimationFrame(updateActiveCard);
+            ticking = true;
+        }
+    }
+
+    window.addEventListener('scroll', requestUpdate, {
+        passive: true
+    });
+
+    window.addEventListener('resize', requestUpdate);
+
+    mobile.addEventListener('change', requestUpdate);
+
+    updateActiveCard();
+</script>
 	</body>
 </html>

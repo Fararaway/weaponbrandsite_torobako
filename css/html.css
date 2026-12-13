@@ -1,4 +1,8 @@
-*{
+/* ==========================================================================
+   01. サイト共通・ヘッダー・ナビゲーション
+   ========================================================================== */
+
+* {
     box-sizing: border-box;
 }
 
@@ -8,20 +12,20 @@ main {
     margin: 0 auto;
 }
 
-body{
-    
-    background-image: 
-    linear-gradient(
+body {
+
+    background-image:
+        linear-gradient(
         rgba(229, 226, 255, 0.5),
         rgba(229, 226, 255, 0.5)
-    ),
-    url("../images/TP_background.png");
+        ),
+        url("../images/TP_background.png");
     background-size: 2000px auto;
     padding: 20px;
 
 }
 
-.header-image{
+.header-image {
     display: block;
     width: 100%;
     max-width: 1200px;
@@ -29,56 +33,60 @@ body{
     margin: 0 auto;
 }
 
-.navigate{
+.navigate {
     background-color: white;
     border: 2px solid #000000;
-    border-radius: 20px ;
+    border-radius: 20px;
     margin: 20px;
     padding: 20px;
 }
 
-.navigate nav{
+.navigate nav {
     display: flex;
     justify-content: center;
     gap: 20px;
-    
+
 }
 
-.navigate nav a{
+.navigate nav a {
     font-size: 20px;
     text-decoration: none;
     color: #000000;
     transition: 0.3s ease-out;
 }
 
-.navigate nav a:hover{
+.navigate nav a:hover {
     color: blue;
     transform: translateY(-5px);
 }
 
-.info-box{
+.info-box {
     background-color: white;
     border: 2px solid #000000;
-    border-radius: 20px ;
+    border-radius: 20px;
     margin: 20px;
     padding: 1px 10px;
 }
 
-.info-box h2{
+.info-box h2 {
     margin-top: 15px;
     margin-bottom: 5px;
     text-align: center;
 }
 
-.weapon-brand{
+/* ==========================================================================
+   02. メーカー一覧・基本カード・共通ボタン
+   ========================================================================== */
+
+.weapon-brand {
     background-color: white;
     border: 2px solid #000000;
-    border-radius: 20px ;
+    border-radius: 20px;
     margin: 20px;
     padding: 1px 10px;
 }
 
-.brand-card{
+.brand-card {
     border: 2px solid #adadad;
     padding: 1px 10px;
     width: 300px;
@@ -91,24 +99,23 @@ body{
     align-items: center;
 }
 
-.brand-card:hover{
+.brand-card:hover {
     transform: translateY(-3px);
     border: 2px solid #5b4fff;
 }
 
-.brand-card img{
+.brand-card img {
     width: 100%;
     height: 150px;
     object-fit: contain;
 }
 
-.brand-card h3{
+.brand-card h3 {
     font-size: 30px;
     margin: 5px 0;
 }
 
-
-.weaponbrandlist{
+.weaponbrandlist {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -116,17 +123,15 @@ body{
     margin-bottom: 23px;
 }
 
-.weapon-brand h2{
+.weapon-brand h2 {
     text-align: center;
 }
 
-.weapon-brand p{
+.weapon-brand p {
     text-align: center;
 }
 
-
-
-.button{
+.button {
     background-color: #847cff;
 
     border-radius: 10px;
@@ -138,19 +143,21 @@ body{
     margin-bottom: 23px;
 }
 
-.brand-card .button{
+.brand-card .button {
     transition: 0.3s ease-out;
 }
 
-.brand-card .button:hover{
+.brand-card .button:hover {
     background-color: #5b4fff;
-    color :white;
+    color: white;
     transform: scale(1.05);
 }
 
-/* ===== メーカー詳細ページ ===== */
+/* ==========================================================================
+   03. メーカー詳細ページ
+   ========================================================================== */
 
-.brand-detail{
+.brand-detail {
     background-color: white;
     border: 2px solid black;
     border-radius: 20px;
@@ -158,7 +165,7 @@ body{
     padding: 20px;
 }
 
-.brand-detail img{
+.brand-detail img {
     display: block;
     width: 100%;
     max-width: 300px;
@@ -166,17 +173,19 @@ body{
     margin: 0 auto;
 }
 
-.brand-detail h1{
+.brand-detail h1 {
     text-align: center;
 }
 
-.brand-detail .button{
-   display: block;
-   width: fit-content;
-   margin: 20px auto;
+.brand-detail .button {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
 }
 
-/* ===== ブキからメーカー逆引き ===== */
+/* ==========================================================================
+   04. ブキからメーカー逆引き・ブキ種別カラー
+   ========================================================================== */
 
 .reverse-search {
     background-color: white;
@@ -190,7 +199,6 @@ body{
 .reverse-search > p {
     text-align: center;
 }
-
 
 .weapon-group {
     border: 1px solid #adadad;
@@ -373,14 +381,108 @@ body{
     transform: translateY(-3px);
 }
 
-.weaponbrandlist{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
+/* ==========================================================================
+   05. 逆引き：メーカー別リンクボタンカラー
+   ========================================================================== */
+
+/* スプライカ */
+.weapon-brand-link[href="brands/brand1.html"] {
+    --brand-color: #6F6AA8;
 }
 
-.brand-card.layer-card{
+/* ペトロ */
+.weapon-brand-link[href="brands/brand2.html"] {
+    --brand-color: #4F7C8A;
+}
+
+/* ハイドロ */
+.weapon-brand-link[href="brands/brand3.html"] {
+    --brand-color: #7D6F3A;
+}
+
+/* Nintendo */
+.weapon-brand-link[href="brands/brand4.html"] {
+    --brand-color: #B34F55;
+}
+
+/* カンブリアームズ */
+.weapon-brand-link[href="brands/brand5.html"] {
+    --brand-color: #75645C;
+}
+
+/* オルカ */
+.weapon-brand-link[href="brands/brand6.html"] {
+    --brand-color: #447D78;
+}
+
+/* ツカサ電気 */
+.weapon-brand-link[href="brands/brand7.html"] {
+    --brand-color: #0B4E98;
+}
+
+/* キャンパス */
+.weapon-brand-link[href="brands/brand8.html"] {
+    --brand-color: #8A722B;
+}
+
+/* エッソ */
+.weapon-brand-link[href="brands/brand9.html"] {
+    --brand-color: #536F61;
+}
+
+/* アダクラ */
+.weapon-brand-link[href="brands/brand10.html"] {
+    --brand-color: #887561;
+}
+
+/* じはんき */
+.weapon-brand-link[href="brands/brand11.html"] {
+    --brand-color: #80639D;
+}
+
+/* フカヒレ */
+.weapon-brand-link[href="brands/brand12.html"] {
+    --brand-color: #438076;
+}
+
+/* ヌリオン */
+.weapon-brand-link[href="brands/brand13.html"] {
+    --brand-color: #6176A0;
+}
+
+/* つり */
+.weapon-brand-link[href="brands/brand14.html"] {
+    --brand-color: #47769A;
+}
+
+/* アロメ */
+.weapon-brand-link[href="brands/brand15.html"] {
+    --brand-color: #9E557A;
+}
+
+/* メーカー不明 */
+.weapon-brand-link[href="brands/brand16.html"] {
+    --brand-color: #808080;
+}
+
+/* メーカー別カラーをボタンに適用 */
+.weapon-group .weapon-brand-link {
+    background-color: var(--brand-color, #808080);
+}
+
+/* hover時は少し暗くする */
+.weapon-group .weapon-brand-link:hover {
+    background-color: color-mix(
+        in srgb, var(--brand-color, #808080) 85%, black
+    );
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   06. レイヤー式カード：共通レイアウトと基本演出
+   ========================================================================== */
+
+.brand-card.layer-card {
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -409,16 +511,16 @@ body{
     align-items: center;
     text-align: center;
 
-    transition: 0.3s ease-out
+    transition: 0.3s ease-out;
 }
 
-.brand-card.layer-card:hover{
+.brand-card.layer-card:hover {
     transform: translateY(-3px);
     border: none;
     z-index: 10;
 }
 
-.brand-card.layer-card .card-decoration{
+.brand-card.layer-card .card-decoration {
     position: absolute;
     top: 0;
     left: 0;
@@ -432,15 +534,15 @@ body{
 
     z-index: 0;
     transition: opacity 0.3s ease-out,
-    transform 0.3s ease-out;
+        transform 0.3s ease-out;
 }
 
 .layer-card .deco1 {
-    transform: translateY(-10px);
+    transform: translateY(-10px); /* 上からの移動距離 */
 }
 
 .layer-card .deco2 {
-    transform: translateY(10px);
+    transform: translateY(10px); /* 下からの移動距離 */
 }
 
 .layer-card:hover .card-decoration,
@@ -451,11 +553,20 @@ body{
 
 .layer-card:hover .deco1,
 .layer-card:focus-within .deco1 {
-    transition-delay: 0s;
+    transition-delay: 0s; /* deco1 の開始待ち時間 */
 }
 
 .layer-card:hover .deco2,
 .layer-card:focus-within .deco2 {
+    transition-delay: 0.1s; /* deco2 の開始待ち時間 */
+}
+
+.layer-card .deco3 {
+    transform: translateY(10px);
+}
+
+.layer-card:hover .deco3,
+.layer-card:focus-within .deco3 {
     transition-delay: 0.1s;
 }
 
@@ -556,197 +667,203 @@ body{
     clip-path: inset(3% 6.5% 2.9% 6.7% round 10px);
 }
 
-.brand-card.layer-card .lamp {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0 91% 0 9%);
-    transition: none;
-}
+/* ==========================================================================
+   07. メーカー別の装飾演出（brand1 → brand15）
+   ========================================================================== */
 
-.brand-card.layer-card:hover .lamp,
-.brand-card.layer-card:focus-within .lamp {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0 9% 0 9%);
-    transition: clip-path 0.3s steps(8, end) 0.1s;
-}
+/* 数値の見方：s＝秒、px＝画面上のピクセル、deg＝角度。
+   transition: 対象 動作時間 緩急 開始待ち時間（省略時は0s）。
+   transform-origin の % は画像全体の左上から測った回転・拡縮の中心。
+   clip-path: inset(上 右 下 左) は各辺から隠す範囲。steps(n, end) はn段階の表示。
+   hover / focus-within はそれぞれマウス操作・フォーカス時の表示状態。 */
 
-.layer-card .deco3 {
-    transform: translateY(10px);
-}
+/* ----- 01. スプライカ（brand1）：連続降下 ----- */
+/* 降下距離と速度は下記、各素材の開始間隔（0.04s）はHTMLの --delay で調整。 */
 
-.layer-card:hover .deco3,
-.layer-card:focus-within .deco3 {
-    transition-delay: 0.1s;
-}
-
-.brand-card.layer-card .sonar-sweep {
-    transform-origin: 75.83% 10.75%;
-    transform: rotate(-25deg);
+.brand-card.layer-card .banner-drop {
     opacity: 0;
-    transition: opacity 0.3s ease-out,
-                transform 0.5s ease-out;
+    transform: translateY(-90px); /* 初期位置・角度・倍率 */
+
+    transition: opacity 0.15s ease-out,
+        transform 0.25s ease-out; /* 降下時間 */
 }
 
-.brand-card.layer-card:hover .sonar-sweep,
-.brand-card.layer-card:focus-within .sonar-sweep {
-    transform: rotate(0deg);
+.brand-card.layer-card:hover .banner-drop,
+.brand-card.layer-card:focus-within .banner-drop {
     opacity: 1;
-    transition-delay: 0.1s;
+    transform: translateY(0); /* 完成位置・角度・倍率 */
+
+    transition-delay: var(--delay, 0s); /* 開始までの待ち時間 */
 }
 
+/* ----- 02. ペトロ（brand2）：斜めグラデーション ----- */
+/* mask-image は斜めの表示方向とぼかし幅、mask-position は表示の進行を調整。 */
 
-@media (max-width: 768px) {
+.brand-card.layer-card .petro-dots {
+    opacity: 0;
+    transform: none;
 
-    .brand-card.layer-card {
-        width: 300px;
-        max-width: 100%;
-    }
-
-}
-
-
-@media(max-width: 768px){
-    body{
-        padding: 10px;
-    }
-    .navigate,
-    .info-box,
-    .weapon-brand{
-        margin: 10px 0;
-    }
-
-    .navigate nav a{
-        font-size: 16px;
-    }
-
-    .brand-card{
-        width: 100%;
-        max-width: 350px;
-    }
-
-}
-
-.brand-card.layer-card .scale-up {
-    transform: scale(0);
-    transform-origin: 50% 50%;
-
-    transition: opacity 0.3s ease-out,
-                transform 0.4s ease-out;
-}
-
-/* hover時に拡大 */
-.brand-card.layer-card:hover .scale-up,
-.brand-card.layer-card:focus-within .scale-up {
-    transform: scale(1);
-    opacity: 1;
-}
-
-.brand10 .deco2.scale-up {
-    transform-origin: 30% 20%;
-}
-
-.brand10 .deco3.scale-up {
-    transform-origin: 75% 90%;
-}
-
-/* ===== メーカー別リンクボタンカラー ===== */
-
-/* スプライカ */
-.weapon-brand-link[href="brands/brand1.html"] {
-    --brand-color: #6F6AA8;
-}
-
-/* ペトロ */
-.weapon-brand-link[href="brands/brand2.html"] {
-    --brand-color: #4F7C8A;
-}
-
-/* ハイドロ */
-.weapon-brand-link[href="brands/brand3.html"] {
-    --brand-color: #7D6F3A;
-}
-
-/* Nintendo */
-.weapon-brand-link[href="brands/brand4.html"] {
-    --brand-color: #B34F55;
-}
-
-/* カンブリアームズ */
-.weapon-brand-link[href="brands/brand5.html"] {
-    --brand-color: #75645C;
-}
-
-/* オルカ */
-.weapon-brand-link[href="brands/brand6.html"] {
-    --brand-color: #447D78;
-}
-
-/* ツカサ電気 */
-.weapon-brand-link[href="brands/brand7.html"] {
-    --brand-color: #0B4E98;
-}
-
-/* キャンパス */
-.weapon-brand-link[href="brands/brand8.html"] {
-    --brand-color: #8A722B;
-}
-
-/* エッソ */
-.weapon-brand-link[href="brands/brand9.html"] {
-    --brand-color: #536F61;
-}
-
-/* アダクラ */
-.weapon-brand-link[href="brands/brand10.html"] {
-    --brand-color: #887561;
-}
-
-/* じはんき */
-.weapon-brand-link[href="brands/brand11.html"] {
-    --brand-color: #80639D;
-}
-
-/* フカヒレ */
-.weapon-brand-link[href="brands/brand12.html"] {
-    --brand-color: #438076;
-}
-
-/* ヌリオン */
-.weapon-brand-link[href="brands/brand13.html"] {
-    --brand-color: #6176A0;
-}
-
-/* つり */
-.weapon-brand-link[href="brands/brand14.html"] {
-    --brand-color: #47769A;
-}
-
-/* アロメ */
-.weapon-brand-link[href="brands/brand15.html"] {
-    --brand-color: #9E557A;
-}
-
-/* メーカー不明 */
-.weapon-brand-link[href="brands/brand16.html"] {
-    --brand-color: #808080;
-}
-
-
-/* メーカー別カラーをボタンに適用 */
-.weapon-group .weapon-brand-link {
-    background-color: var(--brand-color, #808080);
-}
-
-/* hover時は少し暗くする */
-.weapon-group .weapon-brand-link:hover {
-    background-color: color-mix(
-        in srgb, var(--brand-color, #808080) 85%, black
+    mask-image: linear-gradient(
+        135deg, /* 左上 → 右下 */
+        #000 42%, /* 完全表示の境界 */
+        transparent 58% /* 透明になる境界 */
     );
-    transform: translateY(-3px);
+
+    mask-size: 250% 250%; /* マスクの拡大率 */
+    mask-repeat: no-repeat;
+    mask-position: 100% 100%; /* マスクの位置 */
+
+    transition:
+        opacity 0.3s ease-out,
+        mask-position 0.5s ease-out; /* 斜めに表示される時間 */
 }
 
-/* ===== オルカ専用：端から端へ出る ===== */
+.brand-card.layer-card:hover .petro-dots,
+.brand-card.layer-card:focus-within .petro-dots {
+    opacity: 1;
+    transform: none;
+
+    mask-position: 0% 0%; /* マスクの位置 */
+}
+
+/* ----- 03. ハイドロ（brand3）：機械式パネル ----- */
+/* 上下パネルの移動距離は画像の高さに対する割合。下部のみ0.08s遅らせる。 */
+
+.brand-card.brand3.layer-card .deco1 {
+    transform: translateY(-16%); /* 初期位置・角度・倍率 */
+}
+
+.brand-card.brand3.layer-card .deco2 {
+    transform: translateY(14%); /* 初期位置・角度・倍率 */
+}
+
+/* 非表示時 */
+
+.brand-card.brand3.layer-card .card-decoration {
+    opacity: 0;
+
+    transition:
+        opacity 0.25s ease-out,
+        transform 0s linear 0.3s;
+}
+
+/* 上部パネル */
+
+.brand-card.brand3.layer-card:hover .deco1,
+.brand-card.brand3.layer-card:focus-within .deco1 {
+    opacity: 1;
+    transform: translateY(0); /* 完成位置・角度・倍率 */
+
+    transition:
+        opacity 0.08s linear,
+        transform 0.25s cubic-bezier(0.5, 0, 0.85, 1);
+}
+
+/* 下部パネル */
+
+.brand-card.brand3.layer-card:hover .deco2,
+.brand-card.brand3.layer-card:focus-within .deco2 {
+    opacity: 1;
+    transform: translateY(0); /* 完成位置・角度・倍率 */
+
+    transition:
+        opacity 0.08s linear 0.08s,
+        transform 0.28s cubic-bezier(0.5, 0, 0.85, 1) 0.08s;
+}
+
+/* ----- 04. Nintendo（brand4）：ドットの段階表示 ----- */
+/* 同じ画像を3段に切り分け、7段階で点灯。--top / --bottom は切り抜き範囲。 */
+
+.brand-card.layer-card .nintendo-dot {
+    opacity: 0;
+    transform: none;
+
+    clip-path: inset(var(--top) 64% var(--bottom) 36%);
+
+    transition:
+        opacity 0.3s ease-out,
+        clip-path 0s linear 0.35s;
+}
+
+.brand-card.layer-card:hover .nintendo-dot,
+.brand-card.layer-card:focus-within .nintendo-dot {
+    opacity: 1;
+    transform: none;
+
+    clip-path: inset(var(--top) 8.5% var(--bottom) 36%);
+
+    transition:
+        opacity 0s,
+        clip-path 0.42s steps(7, end) var(--delay);
+}
+
+/* 上段 */
+
+.brand4 .dot-row1 {
+    --top: 5%; /* 上側の切り抜き範囲 */
+    --bottom: 89.625%; /* 下側の切り抜き範囲 */
+    --delay: 0s; /* 開始までの待ち時間 */
+}
+
+/* 中段 */
+
+.brand4 .dot-row2 {
+    --top: 10.5%; /* 上側の切り抜き範囲 */
+    --bottom: 84%; /* 下側の切り抜き範囲 */
+    --delay: 0.06s; /* 開始までの待ち時間 */
+}
+
+/* 下段 */
+
+.brand4 .dot-row3 {
+    --top: 16.125%; /* 上側の切り抜き範囲 */
+    --bottom: 78.5%; /* 下側の切り抜き範囲 */
+    --delay: 0.12s; /* 開始までの待ち時間 */
+}
+
+/* ----- 05. カンブリアームズ（brand5）：ネジ締め ----- */
+/* 初期状態は左回転180°・1.5倍。ネジの中心は各パーツごとに指定。 */
+
+.brand-card.layer-card .cambrian-screw {
+    opacity: 0;
+    transform: rotate(-180deg) scale(1.5); /* 初期位置・角度・倍率 */
+
+    /* 完全に透明になってからリセット */
+    transition:
+        opacity 0.2s ease-out,
+        transform 0s linear 0.35s;
+}
+
+.brand-card.layer-card:hover .cambrian-screw,
+.brand-card.layer-card:focus-within .cambrian-screw {
+    opacity: 1;
+    transform: rotate(0deg) scale(1); /* 完成位置・角度・倍率 */
+
+    transition:
+        opacity 0.2s ease-out 0.2s,
+        transform 0.6s ease-out 0.2s;
+}
+
+/* 各ネジの回転・拡縮の中心 */
+
+.brand5 .screw1 {
+    transform-origin: 84.5% 9.875%; /* 回転・拡縮の中心（画像全体基準） */
+}
+
+.brand5 .screw2 {
+    transform-origin: 15.5% 9.875%; /* 回転・拡縮の中心（画像全体基準） */
+}
+
+.brand5 .screw3 {
+    transform-origin: 84.5% 89.75%; /* 回転・拡縮の中心（画像全体基準） */
+}
+
+.brand5 .screw4 {
+    transform-origin: 15.5% 89.75%; /* 回転・拡縮の中心（画像全体基準） */
+}
+
+/* ----- 06. オルカ（brand6）：配管の伸長 ----- */
+/* 画像の位置は固定し、clip-path の表示範囲を左右から広げる。 */
 
 .brand-card.layer-card .orca-flow {
     opacity: 1;
@@ -775,72 +892,113 @@ body{
 /* 少し時間差をつける */
 .brand-card.layer-card:hover .orca-flow-left,
 .brand-card.layer-card:focus-within .orca-flow-left {
-    transition-delay: 0s;
+    transition-delay: 0s; /* 開始までの待ち時間 */
 }
 
 .brand-card.layer-card:hover .orca-flow-right,
 .brand-card.layer-card:focus-within .orca-flow-right {
-    transition-delay: 0.08s;
+    transition-delay: 0.08s; /* 開始までの待ち時間 */
 }
 
-/* ===== つり社：釣り糸 ===== */
+/* ----- 07. ツカサ電気（brand7）：電源ボタン ----- */
+/* 1.2倍から縮小。cubic-bezier で押し込むような動きを調整。 */
 
-.brand-card.layer-card .fishing-line {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0 0 94.2% 0);
-    transition: clip-path 0.6s linear;
-}
-
-.brand-card.layer-card:hover .fishing-line,
-.brand-card.layer-card:focus-within .fishing-line {
-    transform: none;
-    clip-path: inset(0 0 9% 0);
-    transition-delay: 0.1s;
-}
-
-
-/* ===== つり社：波紋 ===== */
-
-.brand-card.layer-card .fishing-ripple {
+.brand-card.layer-card .tsukasa-power {
+    transform-origin: 19.6667% 89.375%; /* 回転・拡縮の中心（画像全体基準） */
+    transform: scale(1.2); /* 初期位置・角度・倍率 */
     opacity: 0;
-    transform: scale(0);
-    transform-origin: 74.5% 90.5%;
 
-    transition: opacity 0.3s ease-out,
-                transform 0.5s ease-out;
+    transition:
+        opacity 0.3s ease-out,
+        transform 0s linear 0.35s;
 }
 
-.brand-card.layer-card:hover .fishing-ripple,
-.brand-card.layer-card:focus-within .fishing-ripple {
+.brand-card.layer-card:hover .tsukasa-power,
+.brand-card.layer-card:focus-within .tsukasa-power {
     opacity: 1;
-    transform: scale(1);
-    transition-delay: 0.7s;
+    transform: scale(1); /* 完成位置・角度・倍率 */
+
+    transition:
+        opacity 0.2s ease-out 0.2s,
+        transform 0.45s cubic-bezier(0.2, 0.8, 0.35, 1.5) 0.2s;
 }
 
-/* ===== アロメ：加速スライド演出 ===== */
+/* ----- 08. キャンパス（brand8）：回転 ----- */
+/* --angle は初期角度、--delay は開始待ち時間。campus3 は既存のズレ対策を維持。 */
 
-.brand-card.layer-card .arome-speed {
+.brand-card.layer-card .campus-rotate {
     opacity: 0;
-    transform: translate(-40px, 11.3px);
+    transform: rotate(var(--angle)); /* 初期位置・角度・倍率 */
 
-    transition: opacity 0.15s ease-out,
-                transform 0.22s ease-out;
+    /* 透明になってから回転をリセット */
+    transition:
+        opacity 0.3s ease-out,
+        transform 0s linear 0.35s;
 }
 
-.brand-card.layer-card:hover .arome-speed,
-.brand-card.layer-card:focus-within .arome-speed {
+.brand-card.layer-card:hover .campus-rotate,
+.brand-card.layer-card:focus-within .campus-rotate {
     opacity: 1;
-    transform: translate(0, 0);
+    transform: rotate(0deg); /* 完成位置・角度・倍率 */
 
-    transition-delay: var(--delay, 0s);
+    transition:
+        opacity 0.3s ease-out var(--delay),
+        transform 0.45s ease-out var(--delay);
 }
 
-/* ===== エッソ：通常のスライド ===== */
+/* 1_2：右回転 */
+
+.brand8 .campus1 {
+    transform-origin: 21.75% 12.875%; /* 回転・拡縮の中心（画像全体基準） */
+    --angle: -15deg; /* 初期回転角度 */
+    --delay: 0.1s; /* 開始までの待ち時間 */
+}
+
+/* 1_3：左回転 */
+
+.brand8 .campus2 {
+    transform-origin: 82% 16.9375%; /* 回転・拡縮の中心（画像全体基準） */
+    --angle: 15deg; /* 初期回転角度 */
+    --delay: 0.15s; /* 開始までの待ち時間 */
+}
+
+/* 2_2：右回転 */
+
+.brand8 .campus3 {
+    transform-origin: 50% 78.625%; /* 回転・拡縮の中心（画像全体基準） */
+    --angle: -10deg; /* 初期回転角度 */
+    --delay: 0.2s; /* 開始までの待ち時間 */
+}
+
+/* キャンパス：2_2の回転終了時のズレ対策 */
+
+.brand-card.layer-card .campus3 {
+    transform-origin: 50% 78.625%; /* 回転・拡縮の中心（画像全体基準） */
+    transform: translate3d(0, 0, 0) rotate(-10deg);
+
+    will-change: transform, opacity;
+
+    transition:
+        opacity 0.3s ease-out,
+        transform 0s linear 0.35s;
+}
+
+.brand-card.layer-card:hover .campus3,
+.brand-card.layer-card:focus-within .campus3 {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+
+    transition:
+        opacity 0.3s ease-out 0.2s,
+        transform 0.45s ease-out 0.2s;
+}
+
+/* ----- 09. エッソ（brand9）：スライド・クラッカー ----- */
+/* クラッカーの --burst-x / --burst-y は共通始点（600×800px基準）。各パーツの --x / --y / --delay / --dur はHTML側。 */
 
 .brand-card.layer-card .esso-slide {
     opacity: 0;
-    transform: translateX(-20px);
+    transform: translateX(-20px); /* 初期位置・角度・倍率 */
 
     transition:
         opacity 0.3s ease-out,
@@ -850,17 +1008,16 @@ body{
 .brand-card.layer-card:hover .esso-slide,
 .brand-card.layer-card:focus-within .esso-slide {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0); /* 完成位置・角度・倍率 */
 }
-
 
 /* ===== エッソ：クラッカー風の演出 ===== */
 
 .brand-card.layer-card .esso-burst {
 
     /* 全パーツ共通の始点 */
-    --burst-x: 610;
-    --burst-y: 105;
+    --burst-x: 610; /* 共通始点のX座標（元画像px） */
+    --burst-y: 105; /* 共通始点のY座標（元画像px） */
 
     opacity: 0;
 
@@ -885,7 +1042,7 @@ body{
 .brand-card.layer-card:focus-within .esso-burst {
 
     opacity: 1;
-    transform: translate(0, 0) scale(1);
+    transform: translate(0, 0) scale(1); /* 完成位置・角度・倍率 */
 
     transition:
         opacity 0.18s ease-out calc(var(--delay) + 0.05s),
@@ -896,27 +1053,156 @@ body{
 
 .brand-card.layer-card .esso-slide-right {
     opacity: 0;
-    transform: translateX(20px);
+    transform: translateX(20px); /* 初期位置・角度・倍率 */
 
     transition: opacity 0.3s ease-out,
-                transform 0.3s ease-out;
+        transform 0.3s ease-out;
 }
 
 .brand-card.layer-card:hover .esso-slide-right,
 .brand-card.layer-card:focus-within .esso-slide-right {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0); /* 完成位置・角度・倍率 */
+}
+
+/* ----- 10. アダクラ（brand10）：拡大表示 ----- */
+/* scale(0) から scale(1) へ拡大。deco2 / deco3 の中心は個別設定。 */
+
+.brand-card.layer-card .scale-up {
+    transform: scale(0); /* 初期位置・角度・倍率 */
+    transform-origin: 50% 50%; /* 回転・拡縮の中心（画像全体基準） */
+
+    transition: opacity 0.3s ease-out,
+        transform 0.4s ease-out;
+}
+
+/* hover時に拡大 */
+.brand-card.layer-card:hover .scale-up,
+.brand-card.layer-card:focus-within .scale-up {
+    transform: scale(1); /* 完成位置・角度・倍率 */
+    opacity: 1;
+}
+
+.brand10 .deco2.scale-up {
+    transform-origin: 30% 20%; /* 回転・拡縮の中心（画像全体基準） */
+}
+
+.brand10 .deco3.scale-up {
+    transform-origin: 75% 90%; /* 回転・拡縮の中心（画像全体基準） */
+}
+
+/* ----- 11. じはんき（brand11）：ランプ点灯 ----- */
+/* clip-path を8段階で広げて順次点灯。 */
+
+.brand-card.layer-card .lamp {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 91% 0 9%);
+    transition: none;
+}
+
+.brand-card.layer-card:hover .lamp,
+.brand-card.layer-card:focus-within .lamp {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 9% 0 9%);
+    transition: clip-path 0.3s steps(8, end) 0.1s; /* 0.3秒・8段階・0.1秒待ち */
+}
+
+/* ----- 12. フカヒレ（brand12）：泡の浮上 ----- */
+/* --x / --y は初期位置のズレ、--dur は移動時間、--delay は開始待ち時間。 */
+
+.brand-card.layer-card .fukahire-bubble {
+    opacity: 0;
+
+    transform:
+        translate(var(--x), var(--y))
+        scale(0.8);
+
+    transition:
+        opacity 0.2s ease-out,
+        transform 0s linear 0.2s;
+}
+
+.brand-card.layer-card:hover .fukahire-bubble,
+.brand-card.layer-card:focus-within .fukahire-bubble {
+    opacity: 1;
+    transform: translate(0, 0) scale(1); /* 完成位置・角度・倍率 */
+
+    transition:
+        opacity 0.3s ease-out var(--delay),
+        transform var(--dur) ease-out var(--delay);
+}
+
+/* 泡ごとの設定 */
+
+.brand12 .bubble1 {
+    transform-origin: 23.33% 13.875%; /* 回転・拡縮の中心（画像全体基準） */
+    --x: -3px; /* 初期X方向のずれ */
+    --y: 25px; /* 初期Y方向のずれ */
+    --dur: 0.55s; /* 移動時間 */
+    --delay: 0.22s; /* 開始までの待ち時間 */
+}
+
+.brand12 .bubble2 {
+    transform-origin: 82.67% 16.625%; /* 回転・拡縮の中心（画像全体基準） */
+    --x: 4px; /* 初期X方向のずれ */
+    --y: 30px; /* 初期Y方向のずれ */
+    --dur: 0.65s; /* 移動時間 */
+    --delay: 0.19s; /* 開始までの待ち時間 */
+}
+
+.brand12 .bubble3 {
+    transform-origin: 15.5% 24.875%; /* 回転・拡縮の中心（画像全体基準） */
+    --x: 3px; /* 初期X方向のずれ */
+    --y: 24px; /* 初期Y方向のずれ */
+    --dur: 0.60s; /* 移動時間 */
+    --delay: 0.14s; /* 開始までの待ち時間 */
+}
+
+.brand12 .bubble4 {
+    transform-origin: 84.5% 26.5%; /* 回転・拡縮の中心（画像全体基準） */
+    --x: -3px; /* 初期X方向のずれ */
+    --y: 20px; /* 初期Y方向のずれ */
+    --dur: 0.45s; /* 移動時間 */
+    --delay: 0.08s; /* 開始までの待ち時間 */
+}
+
+.brand12 .bubble5 {
+    transform-origin: 20.83% 33.1875%; /* 回転・拡縮の中心（画像全体基準） */
+    --x: -2px; /* 初期X方向のずれ */
+    --y: 16px; /* 初期Y方向のずれ */
+    --dur: 0.40s; /* 移動時間 */
+    --delay: 0.05s; /* 開始までの待ち時間 */
+}
+
+/* ----- 13. ヌリオン（brand13）：ソナー・水深計・コンパス ----- */
+/* ソナーと針は別々の回転中心。水深計・コンパスの本体は下から登場。 */
+
+.brand-card.layer-card .sonar-sweep {
+    transform-origin: 75.83% 10.75%; /* 回転・拡縮の中心（画像全体基準） */
+    transform: rotate(-25deg); /* 初期角度：完成位置まで右25° */
+    opacity: 0;
+    transition: opacity 0.3s ease-out,
+        transform 0.5s ease-out;
+}
+
+.brand-card.layer-card:hover .sonar-sweep,
+.brand-card.layer-card:focus-within .sonar-sweep {
+    transform: rotate(0deg); /* 完成位置・角度・倍率 */
+    opacity: 1;
+    transition-delay: 0.1s; /* 開始までの待ち時間 */
 }
 
 /* ===== ヌリオン：水深計 ===== */
 
 .layer-card .nurion-meter {
-    transform: translateY(10px);
+    transform: translateY(10px); /* 初期位置・角度・倍率 */
 }
 
 .layer-card:hover .nurion-meter,
 .layer-card:focus-within .nurion-meter {
-    transition-delay: 0.2s;
+    transition-delay: 0.2s; /* 開始までの待ち時間 */
 }
 
 /* メーター内部の画像を重ねる */
@@ -934,8 +1220,8 @@ body{
 /* メーターの針 */
 
 .brand-card.layer-card .meter-needle {
-    transform-origin: 32.25% 89.1875%;
-    transform: rotate(-90deg);
+    transform-origin: 32.25% 89.1875%; /* 回転・拡縮の中心（画像全体基準） */
+    transform: rotate(-90deg); /* 初期角度：完成位置まで右90° */
     transition: transform 0.5s ease-out;
 }
 
@@ -943,19 +1229,19 @@ body{
 
 .brand-card.layer-card:hover .meter-needle,
 .brand-card.layer-card:focus-within .meter-needle {
-    transform: rotate(0deg);
-    transition-delay: 0.2s;
+    transform: rotate(0deg); /* 完成位置・角度・倍率 */
+    transition-delay: 0.2s; /* 開始までの待ち時間 */
 }
 
 /* ===== ヌリオン：コンパス ===== */
 
 .layer-card .nurion-compass {
-    transform: translateY(10px);
+    transform: translateY(10px); /* 初期位置・角度・倍率 */
 }
 
 .layer-card:hover .nurion-compass,
 .layer-card:focus-within .nurion-compass {
-    transition-delay: 0.1s;
+    transition-delay: 0.1s; /* 開始までの待ち時間 */
 }
 
 /* コンパス内部の画像を重ねる */
@@ -973,22 +1259,8 @@ body{
 /* 方位磁針 */
 
 .brand-card.layer-card .compass-needle {
-    transform-origin: 14.25% 79.625%;
-    transform: rotate(60deg);
-}
-
-/* hover時の回転 */
-
-.brand-card.layer-card:hover .compass-needle,
-.brand-card.layer-card:focus-within .compass-needle {
-    animation: compass-rotate 0.7s ease-out 0.1s both;
-}
-
-/* 方位磁針 */
-
-.brand-card.layer-card .compass-needle {
-    transform-origin: 14.25% 79.625%;
-    transform: rotate(60deg);
+    transform-origin: 14.25% 79.625%; /* 回転・拡縮の中心（画像全体基準） */
+    transform: rotate(60deg); /* 初期角度：完成位置まで左60° */
 
     /* フェードアウト完了後に角度を戻す */
     transition: transform 0s linear 0.35s;
@@ -998,354 +1270,95 @@ body{
 
 .brand-card.layer-card:hover .compass-needle,
 .brand-card.layer-card:focus-within .compass-needle {
-    transform: rotate(0deg);
+    animation: compass-rotate 0.7s ease-out 0.1s both;
+    transform: rotate(0deg); /* 完成位置・角度・倍率 */
 
     transition: transform 0.7s
-                cubic-bezier(0.2, 0.8, 0.4, 2)
-                0.1s;
+        cubic-bezier(0.2, 0.8, 0.4, 2)
+        0.1s;
 }
 
-/* ===== フカヒレ：泡の浮上演出 ===== */
+/* ----- 14. つり（brand14）：釣り糸・波紋 ----- */
+/* 釣り糸が伸びた後、波紋が拡大。0.7s は波紋の開始待ち時間。 */
 
-.brand-card.layer-card .fukahire-bubble {
-    opacity: 0;
-
-    transform:
-        translate(var(--x), var(--y))
-        scale(0.8);
-
-    transition:
-        opacity 0.2s ease-out,
-        transform 0s linear 0.2s;
-}
-
-.brand-card.layer-card:hover .fukahire-bubble,
-.brand-card.layer-card:focus-within .fukahire-bubble {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-
-    transition:
-        opacity 0.3s ease-out var(--delay),
-        transform var(--dur) ease-out var(--delay);
-}
-
-
-/* 泡ごとの設定 */
-
-.brand12 .bubble1 {
-    transform-origin: 23.33% 13.875%;
-    --x: -3px;
-    --y: 25px;
-    --dur: 0.55s;
-    --delay: 0.22s;
-}
-
-.brand12 .bubble2 {
-    transform-origin: 82.67% 16.625%;
-    --x: 4px;
-    --y: 30px;
-    --dur: 0.65s;
-    --delay: 0.19s;
-}
-
-.brand12 .bubble3 {
-    transform-origin: 15.5% 24.875%;
-    --x: 3px;
-    --y: 24px;
-    --dur: 0.60s;
-    --delay: 0.14s;
-}
-
-.brand12 .bubble4 {
-    transform-origin: 84.5% 26.5%;
-    --x: -3px;
-    --y: 20px;
-    --dur: 0.45s;
-    --delay: 0.08s;
-}
-
-.brand12 .bubble5 {
-    transform-origin: 20.83% 33.1875%;
-    --x: -2px;
-    --y: 16px;
-    --dur: 0.40s;
-    --delay: 0.05s;
-}
-
-/* ===== キャンパス：回転演出 ===== */
-
-.brand-card.layer-card .campus-rotate {
-    opacity: 0;
-    transform: rotate(var(--angle));
-
-    /* 透明になってから回転をリセット */
-    transition:
-        opacity 0.3s ease-out,
-        transform 0s linear 0.35s;
-}
-
-.brand-card.layer-card:hover .campus-rotate,
-.brand-card.layer-card:focus-within .campus-rotate {
-    opacity: 1;
-    transform: rotate(0deg);
-
-    transition:
-        opacity 0.3s ease-out var(--delay),
-        transform 0.45s ease-out var(--delay);
-}
-
-
-/* 1_2：右回転 */
-
-.brand8 .campus1 {
-    transform-origin: 21.75% 12.875%;
-    --angle: -15deg;
-    --delay: 0.1s;
-}
-
-
-/* 1_3：左回転 */
-
-.brand8 .campus2 {
-    transform-origin: 82% 16.9375%;
-    --angle: 15deg;
-    --delay: 0.15s;
-}
-
-
-/* 2_2：右回転 */
-
-.brand8 .campus3 {
-    transform-origin: 50% 78.625%;
-    --angle: -10deg;
-    --delay: 0.2s;
-}
-
-/* キャンパス：2_2の回転終了時のズレ対策 */
-
-.brand-card.layer-card .campus3 {
-    transform-origin: 50% 78.625%;
-    transform: translate3d(0, 0, 0) rotate(-10deg);
-
-    will-change: transform, opacity;
-
-    transition:
-        opacity 0.3s ease-out,
-        transform 0s linear 0.35s;
-}
-
-.brand-card.layer-card:hover .campus3,
-.brand-card.layer-card:focus-within .campus3 {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg);
-
-    transition:
-        opacity 0.3s ease-out 0.2s,
-        transform 0.45s ease-out 0.2s;
-}
-
-/* ===== ツカサ電気：電源ボタン ===== */
-
-.brand-card.layer-card .tsukasa-power {
-    transform-origin: 19.6667% 89.375%;
-    transform: scale(1.2);
-    opacity: 0;
-
-    transition:
-        opacity 0.3s ease-out,
-        transform 0s linear 0.35s;
-}
-
-.brand-card.layer-card:hover .tsukasa-power,
-.brand-card.layer-card:focus-within .tsukasa-power {
-    opacity: 1;
-    transform: scale(1);
-
-    transition:
-        opacity 0.2s ease-out 0.2s,
-        transform 0.45s cubic-bezier(0.2, 0.8, 0.35, 1.5) 0.2s;
-}
-
-/* ===== カンブリアームズ：ネジ締め演出 ===== */
-
-.brand-card.layer-card .cambrian-screw {
-    opacity: 0;
-    transform: rotate(-180deg) scale(1.5);
-
-    /* 完全に透明になってからリセット */
-    transition:
-        opacity 0.2s ease-out,
-        transform 0s linear 0.35s;
-}
-
-.brand-card.layer-card:hover .cambrian-screw,
-.brand-card.layer-card:focus-within .cambrian-screw {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-
-    transition:
-        opacity 0.2s ease-out 0.2s,
-        transform 0.6s ease-out 0.2s;
-}
-
-
-/* 各ネジの回転・拡縮の中心 */
-
-.brand5 .screw1 {
-    transform-origin: 84.5% 9.875%;
-}
-
-.brand5 .screw2 {
-    transform-origin: 15.5% 9.875%;
-}
-
-.brand5 .screw3 {
-    transform-origin: 84.5% 89.75%;
-}
-
-.brand5 .screw4 {
-    transform-origin: 15.5% 89.75%;
-}
-
-/* ===== Nintendo：ドット出現演出 ===== */
-
-.brand-card.layer-card .nintendo-dot {
-    opacity: 0;
-    transform: none;
-
-    clip-path: inset(var(--top) 64% var(--bottom) 36%);
-
-    transition:
-        opacity 0.3s ease-out,
-        clip-path 0s linear 0.35s;
-}
-
-.brand-card.layer-card:hover .nintendo-dot,
-.brand-card.layer-card:focus-within .nintendo-dot {
+.brand-card.layer-card .fishing-line {
     opacity: 1;
     transform: none;
-
-    clip-path: inset(var(--top) 8.5% var(--bottom) 36%);
-
-    transition:
-        opacity 0s,
-        clip-path 0.42s steps(7, end) var(--delay);
+    clip-path: inset(0 0 94.2% 0);
+    transition: clip-path 0.6s linear;
 }
 
-
-/* 上段 */
-
-.brand4 .dot-row1 {
-    --top: 5%;
-    --bottom: 89.625%;
-    --delay: 0s;
+.brand-card.layer-card:hover .fishing-line,
+.brand-card.layer-card:focus-within .fishing-line {
+    transform: none;
+    clip-path: inset(0 0 9% 0);
+    transition-delay: 0.1s; /* 開始までの待ち時間 */
 }
 
+/* ===== つり社：波紋 ===== */
 
-/* 中段 */
-
-.brand4 .dot-row2 {
-    --top: 10.5%;
-    --bottom: 84%;
-    --delay: 0.06s;
-}
-
-
-/* 下段 */
-
-.brand4 .dot-row3 {
-    --top: 16.125%;
-    --bottom: 78.5%;
-    --delay: 0.12s;
-}
-
-/* ===== ハイドロ：機械式パネル ===== */
-
-.brand-card.brand3.layer-card .deco1 {
-    transform: translateY(-16%);
-}
-
-.brand-card.brand3.layer-card .deco2 {
-    transform: translateY(14%);
-}
-
-/* 非表示時 */
-
-.brand-card.brand3.layer-card .card-decoration {
+.brand-card.layer-card .fishing-ripple {
     opacity: 0;
+    transform: scale(0); /* 初期位置・角度・倍率 */
+    transform-origin: 74.5% 90.5%; /* 回転・拡縮の中心（画像全体基準） */
 
-    transition:
-        opacity 0.25s ease-out,
-        transform 0s linear 0.3s;
+    transition: opacity 0.3s ease-out,
+        transform 0.5s ease-out;
 }
 
-/* 上部パネル */
-
-.brand-card.brand3.layer-card:hover .deco1,
-.brand-card.brand3.layer-card:focus-within .deco1 {
+.brand-card.layer-card:hover .fishing-ripple,
+.brand-card.layer-card:focus-within .fishing-ripple {
     opacity: 1;
-    transform: translateY(0);
-
-    transition:
-        opacity 0.08s linear,
-        transform 0.25s cubic-bezier(0.5, 0, 0.85, 1);
+    transform: scale(1); /* 完成位置・角度・倍率 */
+    transition-delay: 0.7s; /* 開始までの待ち時間 */
 }
 
-/* 下部パネル */
+/* ----- 15. アロメ（brand15）：加速スライド ----- */
+/* 左下から右上へ移動。各素材の開始間隔（0.05s）はHTMLの --delay で調整。 */
 
-.brand-card.brand3.layer-card:hover .deco2,
-.brand-card.brand3.layer-card:focus-within .deco2 {
-    opacity: 1;
-    transform: translateY(0);
-
-    transition:
-        opacity 0.08s linear 0.08s,
-        transform 0.28s cubic-bezier(0.5, 0, 0.85, 1) 0.08s;
-}
-
-/* ===== スプライカ：連続降下演出 ===== */
-
-.brand-card.layer-card .banner-drop {
+.brand-card.layer-card .arome-speed {
     opacity: 0;
-    transform: translateY(-90px);
+    transform: translate(-40px, 11.3px); /* 左40px・下11.3pxから移動 */
 
     transition: opacity 0.15s ease-out,
-                transform 0.25s ease-out;
+        transform 0.22s ease-out;
 }
 
-.brand-card.layer-card:hover .banner-drop,
-.brand-card.layer-card:focus-within .banner-drop {
+.brand-card.layer-card:hover .arome-speed,
+.brand-card.layer-card:focus-within .arome-speed {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(0, 0); /* 完成位置・角度・倍率 */
 
-    transition-delay: var(--delay, 0s);
+    transition-delay: var(--delay, 0s); /* 開始までの待ち時間 */
 }
 
-/* ===== ペトロ：斜めグラデーション演出 ===== */
+/* ==========================================================================
+   08. スマートフォン対応（768px以下）
+   ========================================================================== */
 
-.brand-card.layer-card .petro-dots {
-    opacity: 0;
-    transform: none;
+@media (max-width: 768px) {
 
-    mask-image: linear-gradient(
-        135deg,
-        #000 42%,
-        transparent 58%
-    );
+    .brand-card.layer-card {
+        width: 300px;
+        max-width: 100%;
+    }
 
-    mask-size: 250% 250%;
-    mask-repeat: no-repeat;
-    mask-position: 100% 100%;
+    body {
+        padding: 10px;
+    }
+    .navigate,
+    .info-box,
+    .weapon-brand {
+        margin: 10px 0;
+    }
 
-    transition:
-        opacity 0.3s ease-out,
-        mask-position 0.5s ease-out;
-}
+    .navigate nav a {
+        font-size: 16px;
+    }
 
-.brand-card.layer-card:hover .petro-dots,
-.brand-card.layer-card:focus-within .petro-dots {
-    opacity: 1;
-    transform: none;
+    .brand-card {
+        width: 100%;
+        max-width: 350px;
+    }
 
-    mask-position: 0% 0%;
 }

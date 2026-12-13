@@ -1206,3 +1206,55 @@ body{
 .brand5 .screw4 {
     transform-origin: 15.5% 89.75%;
 }
+
+/* ===== Nintendo：ドット出現演出 ===== */
+
+.brand-card.layer-card .nintendo-dot {
+    opacity: 0;
+    transform: none;
+
+    clip-path: inset(var(--top) 64% var(--bottom) 36%);
+
+    transition:
+        opacity 0.3s ease-out,
+        clip-path 0s linear 0.35s;
+}
+
+.brand-card.layer-card:hover .nintendo-dot,
+.brand-card.layer-card:focus-within .nintendo-dot {
+    opacity: 1;
+    transform: none;
+
+    clip-path: inset(var(--top) 8.5% var(--bottom) 36%);
+
+    transition:
+        opacity 0s,
+        clip-path 0.42s steps(7, end) var(--delay);
+}
+
+
+/* 上段 */
+
+.brand4 .dot-row1 {
+    --top: 5%;
+    --bottom: 89.625%;
+    --delay: 0s;
+}
+
+
+/* 中段 */
+
+.brand4 .dot-row2 {
+    --top: 10.5%;
+    --bottom: 84%;
+    --delay: 0.06s;
+}
+
+
+/* 下段 */
+
+.brand4 .dot-row3 {
+    --top: 16.125%;
+    --bottom: 78.5%;
+    --delay: 0.12s;
+}

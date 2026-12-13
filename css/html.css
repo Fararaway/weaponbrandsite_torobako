@@ -514,7 +514,7 @@ body {
     transition: 0.3s ease-out;
 }
 
-.brand-card.layer-card:hover {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) {
     transform: translateY(-3px);
     border: none;
     z-index: 10;
@@ -545,19 +545,19 @@ body {
     transform: translateY(10px); /* 下からの移動距離 */
 }
 
-.layer-card:hover .card-decoration,
-.layer-card:focus-within .card-decoration {
+.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .card-decoration,
+.layer-card:focus-within:not(:where(.scroll-card-mode *)) .card-decoration {
     opacity: 1;
     transform: translateY(0);
 }
 
-.layer-card:hover .deco1,
-.layer-card:focus-within .deco1 {
+.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .deco1,
+.layer-card:focus-within:not(:where(.scroll-card-mode *)) .deco1 {
     transition-delay: 0s; /* deco1 の開始待ち時間 */
 }
 
-.layer-card:hover .deco2,
-.layer-card:focus-within .deco2 {
+.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .deco2,
+.layer-card:focus-within:not(:where(.scroll-card-mode *)) .deco2 {
     transition-delay: 0.1s; /* deco2 の開始待ち時間 */
 }
 
@@ -565,8 +565,8 @@ body {
     transform: translateY(10px);
 }
 
-.layer-card:hover .deco3,
-.layer-card:focus-within .deco3 {
+.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .deco3,
+.layer-card:focus-within:not(:where(.scroll-card-mode *)) .deco3 {
     transition-delay: 0.1s;
 }
 
@@ -647,8 +647,8 @@ body {
     transition: opacity 0.3s ease-out;
 }
 
-.layer-card:hover .button-hover,
-.layer-card:focus-within .button-hover {
+.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .button-hover,
+.layer-card:focus-within:not(:where(.scroll-card-mode *)) .button-hover {
     opacity: 1;
     transition-delay: 0.2s;
 }
@@ -688,8 +688,8 @@ body {
         transform 0.25s ease-out; /* 降下時間 */
 }
 
-.brand-card.layer-card:hover .banner-drop,
-.brand-card.layer-card:focus-within .banner-drop {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .banner-drop,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .banner-drop {
     opacity: 1;
     transform: translateY(0); /* 完成位置・角度・倍率 */
 
@@ -718,8 +718,8 @@ body {
         mask-position 0.5s ease-out; /* 斜めに表示される時間 */
 }
 
-.brand-card.layer-card:hover .petro-dots,
-.brand-card.layer-card:focus-within .petro-dots {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .petro-dots,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .petro-dots {
     opacity: 1;
     transform: none;
 
@@ -749,8 +749,8 @@ body {
 
 /* 上部パネル */
 
-.brand-card.brand3.layer-card:hover .deco1,
-.brand-card.brand3.layer-card:focus-within .deco1 {
+.brand-card.brand3.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .deco1,
+.brand-card.brand3.layer-card:focus-within:not(:where(.scroll-card-mode *)) .deco1 {
     opacity: 1;
     transform: translateY(0); /* 完成位置・角度・倍率 */
 
@@ -761,8 +761,8 @@ body {
 
 /* 下部パネル */
 
-.brand-card.brand3.layer-card:hover .deco2,
-.brand-card.brand3.layer-card:focus-within .deco2 {
+.brand-card.brand3.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .deco2,
+.brand-card.brand3.layer-card:focus-within:not(:where(.scroll-card-mode *)) .deco2 {
     opacity: 1;
     transform: translateY(0); /* 完成位置・角度・倍率 */
 
@@ -785,8 +785,8 @@ body {
         clip-path 0s linear 0.35s;
 }
 
-.brand-card.layer-card:hover .nintendo-dot,
-.brand-card.layer-card:focus-within .nintendo-dot {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .nintendo-dot,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .nintendo-dot {
     opacity: 1;
     transform: none;
 
@@ -834,8 +834,8 @@ body {
         transform 0s linear 0.35s;
 }
 
-.brand-card.layer-card:hover .cambrian-screw,
-.brand-card.layer-card:focus-within .cambrian-screw {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .cambrian-screw,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .cambrian-screw {
     opacity: 1;
     transform: rotate(0deg) scale(1); /* 完成位置・角度・倍率 */
 
@@ -882,21 +882,21 @@ body {
 }
 
 /* hoverで全部見せる */
-.brand-card.layer-card:hover .orca-flow-left,
-.brand-card.layer-card:focus-within .orca-flow-left,
-.brand-card.layer-card:hover .orca-flow-right,
-.brand-card.layer-card:focus-within .orca-flow-right {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .orca-flow-left,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .orca-flow-left,
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .orca-flow-right,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .orca-flow-right {
     clip-path: inset(0 0 0 0);
 }
 
 /* 少し時間差をつける */
-.brand-card.layer-card:hover .orca-flow-left,
-.brand-card.layer-card:focus-within .orca-flow-left {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .orca-flow-left,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .orca-flow-left {
     transition-delay: 0s; /* 開始までの待ち時間 */
 }
 
-.brand-card.layer-card:hover .orca-flow-right,
-.brand-card.layer-card:focus-within .orca-flow-right {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .orca-flow-right,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .orca-flow-right {
     transition-delay: 0.08s; /* 開始までの待ち時間 */
 }
 
@@ -913,8 +913,8 @@ body {
         transform 0s linear 0.35s;
 }
 
-.brand-card.layer-card:hover .tsukasa-power,
-.brand-card.layer-card:focus-within .tsukasa-power {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .tsukasa-power,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .tsukasa-power {
     opacity: 1;
     transform: scale(1); /* 完成位置・角度・倍率 */
 
@@ -936,8 +936,8 @@ body {
         transform 0s linear 0.35s;
 }
 
-.brand-card.layer-card:hover .campus-rotate,
-.brand-card.layer-card:focus-within .campus-rotate {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .campus-rotate,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .campus-rotate {
     opacity: 1;
     transform: rotate(0deg); /* 完成位置・角度・倍率 */
 
@@ -983,8 +983,8 @@ body {
         transform 0s linear 0.35s;
 }
 
-.brand-card.layer-card:hover .campus3,
-.brand-card.layer-card:focus-within .campus3 {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .campus3,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .campus3 {
     opacity: 1;
     transform: translate3d(0, 0, 0) rotate(0deg);
 
@@ -1005,8 +1005,8 @@ body {
         transform 0.3s ease-out;
 }
 
-.brand-card.layer-card:hover .esso-slide,
-.brand-card.layer-card:focus-within .esso-slide {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .esso-slide,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .esso-slide {
     opacity: 1;
     transform: translateX(0); /* 完成位置・角度・倍率 */
 }
@@ -1038,8 +1038,8 @@ body {
         transform 0s linear 0.15s;
 }
 
-.brand-card.layer-card:hover .esso-burst,
-.brand-card.layer-card:focus-within .esso-burst {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .esso-burst,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .esso-burst {
 
     opacity: 1;
     transform: translate(0, 0) scale(1); /* 完成位置・角度・倍率 */
@@ -1059,8 +1059,8 @@ body {
         transform 0.3s ease-out;
 }
 
-.brand-card.layer-card:hover .esso-slide-right,
-.brand-card.layer-card:focus-within .esso-slide-right {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .esso-slide-right,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .esso-slide-right {
     opacity: 1;
     transform: translateX(0); /* 完成位置・角度・倍率 */
 }
@@ -1077,8 +1077,8 @@ body {
 }
 
 /* hover時に拡大 */
-.brand-card.layer-card:hover .scale-up,
-.brand-card.layer-card:focus-within .scale-up {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .scale-up,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .scale-up {
     transform: scale(1); /* 完成位置・角度・倍率 */
     opacity: 1;
 }
@@ -1101,8 +1101,8 @@ body {
     transition: none;
 }
 
-.brand-card.layer-card:hover .lamp,
-.brand-card.layer-card:focus-within .lamp {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .lamp,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .lamp {
     opacity: 1;
     transform: none;
     clip-path: inset(0 9% 0 9%);
@@ -1124,8 +1124,8 @@ body {
         transform 0s linear 0.2s;
 }
 
-.brand-card.layer-card:hover .fukahire-bubble,
-.brand-card.layer-card:focus-within .fukahire-bubble {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .fukahire-bubble,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .fukahire-bubble {
     opacity: 1;
     transform: translate(0, 0) scale(1); /* 完成位置・角度・倍率 */
 
@@ -1187,8 +1187,8 @@ body {
         transform 0.5s ease-out;
 }
 
-.brand-card.layer-card:hover .sonar-sweep,
-.brand-card.layer-card:focus-within .sonar-sweep {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .sonar-sweep,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .sonar-sweep {
     transform: rotate(0deg); /* 完成位置・角度・倍率 */
     opacity: 1;
     transition-delay: 0.1s; /* 開始までの待ち時間 */
@@ -1200,8 +1200,8 @@ body {
     transform: translateY(10px); /* 初期位置・角度・倍率 */
 }
 
-.layer-card:hover .nurion-meter,
-.layer-card:focus-within .nurion-meter {
+.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .nurion-meter,
+.layer-card:focus-within:not(:where(.scroll-card-mode *)) .nurion-meter {
     transition-delay: 0.2s; /* 開始までの待ち時間 */
 }
 
@@ -1227,8 +1227,8 @@ body {
 
 /* 針を右回転させる */
 
-.brand-card.layer-card:hover .meter-needle,
-.brand-card.layer-card:focus-within .meter-needle {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .meter-needle,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .meter-needle {
     transform: rotate(0deg); /* 完成位置・角度・倍率 */
     transition-delay: 0.2s; /* 開始までの待ち時間 */
 }
@@ -1239,8 +1239,8 @@ body {
     transform: translateY(10px); /* 初期位置・角度・倍率 */
 }
 
-.layer-card:hover .nurion-compass,
-.layer-card:focus-within .nurion-compass {
+.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .nurion-compass,
+.layer-card:focus-within:not(:where(.scroll-card-mode *)) .nurion-compass {
     transition-delay: 0.1s; /* 開始までの待ち時間 */
 }
 
@@ -1268,8 +1268,8 @@ body {
 
 /* hover時の回転 */
 
-.brand-card.layer-card:hover .compass-needle,
-.brand-card.layer-card:focus-within .compass-needle {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .compass-needle,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .compass-needle {
     animation: compass-rotate 0.7s ease-out 0.1s both;
     transform: rotate(0deg); /* 完成位置・角度・倍率 */
 
@@ -1288,8 +1288,8 @@ body {
     transition: clip-path 0.6s linear;
 }
 
-.brand-card.layer-card:hover .fishing-line,
-.brand-card.layer-card:focus-within .fishing-line {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .fishing-line,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .fishing-line {
     transform: none;
     clip-path: inset(0 0 9% 0);
     transition-delay: 0.1s; /* 開始までの待ち時間 */
@@ -1306,8 +1306,8 @@ body {
         transform 0.5s ease-out;
 }
 
-.brand-card.layer-card:hover .fishing-ripple,
-.brand-card.layer-card:focus-within .fishing-ripple {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .fishing-ripple,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .fishing-ripple {
     opacity: 1;
     transform: scale(1); /* 完成位置・角度・倍率 */
     transition-delay: 0.7s; /* 開始までの待ち時間 */
@@ -1324,8 +1324,8 @@ body {
         transform 0.22s ease-out;
 }
 
-.brand-card.layer-card:hover .arome-speed,
-.brand-card.layer-card:focus-within .arome-speed {
+.brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .arome-speed,
+.brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .arome-speed {
     opacity: 1;
     transform: translate(0, 0); /* 完成位置・角度・倍率 */
 

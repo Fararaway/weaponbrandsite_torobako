@@ -21,6 +21,9 @@ body {
         ),
         url("../images/TP_background.png");
     background-size: 2000px auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     padding: 20px;
 
 }

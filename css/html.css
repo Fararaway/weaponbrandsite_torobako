@@ -79,6 +79,158 @@ body {
     text-align: center;
 }
 
+/* ===== ナビゲーション：画像ボタン共通設定 ===== */
+
+.navigate nav .nav-image-button {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+
+    /* 角丸の外にはみ出した画像を隠す */
+    border-radius: 12px;
+    overflow: hidden;
+
+    isolation: isolate;
+}
+
+/* ボタン全体は移動させない */
+.navigate nav .nav-image-button:hover {
+    transform: none;
+}
+
+/* 画像共通設定 */
+.navigate nav .nav-image-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+/* 通常時の背景 */
+.nav-image-button .nav-normal {
+    position: relative;
+    z-index: 0;
+}
+
+/* ホバー時の背景 */
+.nav-image-button .nav-hover {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+    opacity: 0;
+
+    /* 背景色が変化する時間 */
+    transition: opacity 0.3s ease-out;
+}
+
+/* ホバー時に濃い背景を表示 */
+.nav-image-button:hover .nav-hover,
+.nav-image-button:focus-visible .nav-hover {
+    opacity: 1;
+}
+
+/* アイコン */
+.nav-image-button .nav-icon {
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+}
+
+/* ===== メーカー一覧：ブキチのジャンプ ===== */
+
+.nav-bukichi {
+    /* ブキチの下端付近を拡縮の中心にする */
+    transform-origin: 50% 50%;
+}
+
+/* ホバー時に1回だけ再生 */
+.nav-image-button:hover .nav-bukichi,
+.nav-image-button:focus-visible .nav-bukichi {
+    animation: bukichi-jump 0.48s ease-in-out 1;
+}
+
+@keyframes bukichi-jump {
+
+    /* 開始位置 */
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    /* 跳ねる直前に少し縮む */
+    15% {
+        transform: translateY(1%) scale(1.05, 0.92);
+    }
+
+    /* ジャンプの頂点 */
+    43% {
+    transform: translateY(var(--nav-jump, -8%)) scale(0.96, 1.05);
+    }
+
+    /* 着地時に少し縮む */
+    76% {
+        transform: translateY(0) scale(1.06, 0.94);
+    }
+
+    /* 元の位置・形状に戻る */
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+/* ===== ナビゲーション：PC・スマホ画像切り替え ===== */
+
+.nav-image-button picture {
+    display: block;
+    width: 100%;
+}
+
+.nav-image-button picture img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* PC用の縦横比とジャンプの高さ */
+.navigate nav .nav-image-button {
+    aspect-ratio: 440 / 220;
+
+    --nav-jump: -8%;
+}
+
+
+/* ===== ナビゲーション：スマホ対応 ===== */
+
+@media (max-width: 768px) {
+
+    .navigate {
+        padding: 8px; /* ナビゲーション内側の余白 */
+    }
+
+    .navigate nav {
+        display: grid;
+
+        /* スマホでも横5マス */
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+
+        gap: 4px; /* マス同士の間隔 */
+    }
+
+    .navigate nav .nav-image-button {
+        aspect-ratio: 140 / 200;
+
+        border-radius: 10px; /* スマホ用の角丸 */
+
+        --nav-jump: -5%; /* スマホ用のジャンプの高さ */
+    }
+
+}
+
 /* ==========================================================================
    02. メーカー一覧・基本カード・共通ボタン
    ========================================================================== */

@@ -14,7 +14,31 @@
 			<img src="images/TP_header.png" class="header-image" alt="トロバコヘッダー画像">
 			<div class="navigate">
 				<nav>
-					<a href="#weaponbrand" class="brand-link">ブキメーカー一覧</a>
+					<a href="#weaponbrand" class="brand-link nav-image-button"
+                        aria-label="ブキメーカー一覧">
+
+                        <!-- 通常時の背景 -->
+                        <picture class="nav-normal">
+                            <source media="(max-width: 768px)"
+                                srcset="images/parts/parts_navigate_スマホ_1_1.png">
+                            <img src="images/parts/parts_navigate_pc_1_1.png" alt="">
+                        </picture>
+
+                        <!-- ホバー時の背景 -->
+                        <picture class="nav-hover">
+                            <source media="(max-width: 768px)"
+                                srcset="images/parts/parts_navigate_スマホ_1_3.png">
+                            <img src="images/parts/parts_navigate_pc_1_3.png" alt="">
+                        </picture>
+
+                        <!-- ブキチ -->
+                        <picture class="nav-icon nav-bukichi">
+                            <source media="(max-width: 768px)"
+                                srcset="images/parts/parts_navigate_スマホ_1_2.png">
+                            <img src="images/parts/parts_navigate_pc_1_2.png" alt="">
+                        </picture>
+
+                    </a>
 					<a href="#reversesearch" class="reverse-link">ブキからメーカー逆引き</a>
 					<a href="test">test</a>
 					<a href="test">test</a>

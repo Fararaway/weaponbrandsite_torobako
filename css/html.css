@@ -20,7 +20,13 @@ body {
         rgba(229, 226, 255, 0.5)
         ),
         url("../images/TP_background.png");
-    background-size: 2000px auto;
+    /* 背景画像は最低2000px幅、画面が広ければ拡大 */
+    background-size: 100% 100%, max(2000px, 100%) auto;
+
+/* 横方向には繰り返さず、縦方向だけ繰り返す */
+    background-repeat: no-repeat, repeat-y;
+
+    background-position: left top;
 
 }
 

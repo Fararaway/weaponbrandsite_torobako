@@ -1302,3 +1302,21 @@ body{
         opacity 0.08s linear 0.08s,
         transform 0.28s cubic-bezier(0.5, 0, 0.85, 1) 0.08s;
 }
+
+/* ===== スプライカ：連続降下演出 ===== */
+
+.brand-card.layer-card .banner-drop {
+    opacity: 0;
+    transform: translateY(-90px);
+
+    transition: opacity 0.15s ease-out,
+                transform 0.25s ease-out;
+}
+
+.brand-card.layer-card:hover .banner-drop,
+.brand-card.layer-card:focus-within .banner-drop {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition-delay: var(--delay, 0s);
+}

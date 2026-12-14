@@ -264,6 +264,51 @@ body {
     cursor: default;
 }
 
+/* ===== ナビ画像ボタン共通 ===== */
+.nav-image-button {
+    display: block;
+    width: 220px;
+    flex-shrink: 0;
+    text-decoration: none;
+    transition: transform 0.3s ease-out;
+}
+
+.nav-image-button:hover {
+    transform: translateY(-3px);
+}
+
+.nav-image-button .nav-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* PC版を初期表示 */
+.nav-image-button .nav-image-sp {
+    display: none;
+}
+
+/* ===== ギャラリーボタン個別 ===== */
+.nav-gallery-button {
+    width: 220px;
+}
+
+/* ===== スマホ表示 ===== */
+@media (max-width: 768px) {
+    .nav-image-button {
+        width: 140px;
+        margin: 0 auto;
+    }
+
+    .nav-image-button .nav-image-pc {
+        display: none;
+    }
+
+    .nav-image-button .nav-image-sp {
+        display: block;
+    }
+}
+
 /* ===== ナビゲーション：PC・スマホ画像切り替え ===== */
 
 .nav-image-button picture {

@@ -183,6 +183,87 @@ body {
 
 }
 
+/* ===== ナビゲーション02：ブキからメーカー逆引き ===== */
+
+/* 波紋の中心位置・大きさ */
+.nav-reverse .reverse-ripple {
+    position: absolute;
+
+    top: 34%;      /* 円の中心の縦位置 */
+    left: 50%;     /* 円の中心の横位置 */
+
+    width: 19%;    /* 拡大前の円の大きさ */
+    aspect-ratio: 1 / 1;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* 波紋のデザイン */
+.nav-reverse .reverse-ripple span {
+    position: absolute;
+    inset: 0;
+
+    border: 1.5px solid #9863BF; /* 線の太さ・色 */
+    border-radius: 50%;
+
+    opacity: 0;
+    transform: scale(0.4);
+}
+
+/* ホバー時に波紋を1回だけ再生 */
+.nav-reverse:hover .reverse-ripple span,
+.nav-reverse:focus-visible .reverse-ripple span {
+    animation: reverse-ripple 0.7s ease-out both;
+
+    /* HTML側で指定した開始時間 */
+    animation-delay: var(--delay, 0s);
+}
+
+/* 波紋が広がって消える */
+@keyframes reverse-ripple {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.4); /* 開始時の大きさ */
+    }
+
+    15% {
+        opacity: 0.75; /* 最大の不透明度 */
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(3.8); /* 最終的な広がり */
+    }
+
+}
+
+/* ===== 逆引き：スマホ用調整 ===== */
+
+@media (max-width: 768px) {
+
+    .nav-reverse .reverse-ripple {
+        top: 35%;
+        left: 52%;
+        width: 30%;
+    }
+
+    .nav-reverse .reverse-ripple span {
+        border-width: 1px;
+    }
+
+}
+
+/* ===== ナビゲーション03：資料集（準備中） ===== */
+
+.navigate nav .nav-preparing {
+    pointer-events: none; /* クリック・ホバーを無効化 */
+    cursor: default;
+}
+
 /* ===== ナビゲーション：PC・スマホ画像切り替え ===== */
 
 .nav-image-button picture {

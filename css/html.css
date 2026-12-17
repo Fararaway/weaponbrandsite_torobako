@@ -625,78 +625,95 @@ body {
    05. 逆引き：メーカー別リンクボタンカラー
    ========================================================================== */
 
+/* ===== メーカー別共通カラー ===== */
+
 /* スプライカ */
-.weapon-brand-link[href="brands/brand1.html"] {
+.weapon-brand-link[href="brands/brand1.html"],
+.brand-page[data-brand="1"] {
     --brand-color: #6F6AA8;
 }
 
 /* ペトロ */
-.weapon-brand-link[href="brands/brand2.html"] {
+.weapon-brand-link[href="brands/brand2.html"],
+.brand-page[data-brand="2"] {
     --brand-color: #4F7C8A;
 }
 
 /* ハイドロ */
-.weapon-brand-link[href="brands/brand3.html"] {
-    --brand-color: #7D6F3A;
+.weapon-brand-link[href="brands/brand3.html"],
+.brand-page[data-brand="3"] {
+    --brand-color: #d8ba4f;
 }
 
 /* Nintendo */
-.weapon-brand-link[href="brands/brand4.html"] {
+.weapon-brand-link[href="brands/brand4.html"],
+.brand-page[data-brand="4"] {
     --brand-color: #B34F55;
 }
 
 /* カンブリアームズ */
-.weapon-brand-link[href="brands/brand5.html"] {
+.weapon-brand-link[href="brands/brand5.html"],
+.brand-page[data-brand="5"] {
     --brand-color: #75645C;
 }
 
 /* オルカ */
-.weapon-brand-link[href="brands/brand6.html"] {
+.weapon-brand-link[href="brands/brand6.html"],
+.brand-page[data-brand="6"] {
     --brand-color: #447D78;
 }
 
 /* ツカサ電気 */
-.weapon-brand-link[href="brands/brand7.html"] {
+.weapon-brand-link[href="brands/brand7.html"],
+.brand-page[data-brand="7"] {
     --brand-color: #0B4E98;
 }
 
 /* キャンパス */
-.weapon-brand-link[href="brands/brand8.html"] {
+.weapon-brand-link[href="brands/brand8.html"],
+.brand-page[data-brand="8"] {
     --brand-color: #8A722B;
 }
 
 /* エッソ */
-.weapon-brand-link[href="brands/brand9.html"] {
+.weapon-brand-link[href="brands/brand9.html"],
+.brand-page[data-brand="9"] {
     --brand-color: #536F61;
 }
 
 /* アダクラ */
-.weapon-brand-link[href="brands/brand10.html"] {
+.weapon-brand-link[href="brands/brand10.html"],
+.brand-page[data-brand="10"] {
     --brand-color: #887561;
 }
 
 /* じはんき */
-.weapon-brand-link[href="brands/brand11.html"] {
+.weapon-brand-link[href="brands/brand11.html"],
+.brand-page[data-brand="11"] {
     --brand-color: #80639D;
 }
 
 /* フカヒレ */
-.weapon-brand-link[href="brands/brand12.html"] {
+.weapon-brand-link[href="brands/brand12.html"],
+.brand-page[data-brand="12"] {
     --brand-color: #438076;
 }
 
 /* ヌリオン */
-.weapon-brand-link[href="brands/brand13.html"] {
+.weapon-brand-link[href="brands/brand13.html"],
+.brand-page[data-brand="13"] {
     --brand-color: #6176A0;
 }
 
 /* つり */
-.weapon-brand-link[href="brands/brand14.html"] {
+.weapon-brand-link[href="brands/brand14.html"],
+.brand-page[data-brand="14"] {
     --brand-color: #47769A;
 }
 
 /* アロメ */
-.weapon-brand-link[href="brands/brand15.html"] {
+.weapon-brand-link[href="brands/brand15.html"],
+.brand-page[data-brand="15"] {
     --brand-color: #9E557A;
 }
 
@@ -1723,3 +1740,110 @@ body {
 
 }
 
+/* ===== メーカー単独ページ用背景 ===== */
+
+.brand-page {
+    background-image:
+        linear-gradient(
+            rgba(229, 226, 255, 0.5),
+            rgba(229, 226, 255, 0.5)
+        ),
+        url("../images/TP_background_brandpage.png");
+}
+
+/* ===== メーカー単独ページ 共通配色 ===== */
+
+.brand-page {
+
+    /* メーカー色を元に各種カラーを生成 */
+    --brand-light: color-mix(in srgb, var(--brand-color) 16%, white);
+    --brand-pale: color-mix(in srgb, var(--brand-color) 8%, white);
+    --brand-border: color-mix(in srgb, var(--brand-color) 40%, white);
+    --brand-dark: color-mix(in srgb, var(--brand-color) 60%, black);
+    --brand-hover: color-mix(in srgb, var(--brand-color) 80%, black);
+
+    --brand-text: white;
+}
+
+
+/* 明るいメーカー色には黒文字を使用 */
+
+.brand-page[data-brand="3"],
+.brand-page[data-brand="10"] {
+    --brand-text: black;
+    --brand-hover: color-mix(in srgb, var(--brand-color) 85%, white);
+}
+
+
+/* メーカー詳細ページの外枠 */
+
+.brand-page .brand-detail {
+    border-color: var(--brand-color);
+}
+
+
+/* 製造ブキ一覧の外枠 */
+
+.brand-page .brand-weapon-panel {
+    border-color: var(--brand-border);
+}
+
+
+/* 製造ブキ一覧：閉じている状態 */
+
+.brand-page .brand-weapon-panel summary {
+    background-color: var(--brand-light);
+    color: var(--brand-dark);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+/* 製造ブキ一覧：hover時 */
+
+.brand-page .brand-weapon-panel summary:hover {
+    background-color: var(--brand-color);
+    color: var(--brand-text);
+}
+
+
+/* 製造ブキ一覧：開いている状態 */
+
+.brand-page .brand-weapon-panel[open] summary {
+    background-color: var(--brand-color);
+    color: var(--brand-text);
+}
+
+
+/* 製造ブキ一覧：開いた状態でのhover */
+
+.brand-page .brand-weapon-panel[open] summary:hover {
+    background-color: var(--brand-hover);
+}
+
+
+/* ブキごとのマス */
+
+.brand-page .brand-weapon-item {
+    background-color: var(--brand-pale);
+    border: 1px solid var(--brand-border);
+}
+
+
+/* 引用元リンク */
+
+.brand-page .brand-source a {
+    color: var(--brand-dark);
+}
+
+
+/* メーカー一覧に戻るボタン */
+
+.brand-page .brand-detail .button {
+    background-color: var(--brand-color);
+    color: var(--brand-text);
+    transition: background-color 0.3s;
+}
+
+.brand-page .brand-detail .button:hover {
+    background-color: var(--brand-hover);
+}

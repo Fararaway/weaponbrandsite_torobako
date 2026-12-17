@@ -1847,3 +1847,155 @@ body {
 .brand-page .brand-detail .button:hover {
     background-color: var(--brand-hover);
 }
+
+/* ===== メーカー詳細記事 ===== */
+
+.brand-article {
+    width: 100%;
+    margin: 30px auto;
+    line-height: 1.9;
+    color: #333333;
+}
+
+
+/* 大見出し：左側にメーカー色のライン */
+
+.brand-article h2 {
+    font-size: 26px;
+    border-left: 5px solid var(--brand-color);
+    padding: 5px 15px;
+    margin: 45px 0 20px;
+    line-height: 1.5;
+}
+
+
+/* 小見出し：控えめな下線 */
+
+.brand-article h3 {
+    font-size: 21px;
+    color: var(--brand-dark);
+    border-bottom: 1px solid var(--brand-border);
+    padding-bottom: 8px;
+    margin: 30px 0 15px;
+    line-height: 1.5;
+}
+
+
+/* 本文 */
+
+.brand-article p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* 本文中の強調 */
+
+.brand-article strong {
+    color: var(--brand-dark);
+    font-weight: bold;
+}
+
+
+/* 記事内のテキストリンク */
+
+.brand-article a {
+    color: var(--brand-dark);
+    text-underline-offset: 3px;
+    transition: color 0.3s;
+}
+
+.brand-article a:hover {
+    color: var(--brand-color);
+}
+
+
+/* ===== 考察・補足用パネル ===== */
+
+.article-note {
+    background-color: var(--brand-pale);
+    border-left: 3px solid var(--brand-color);
+    border-radius: 5px;
+    padding: 15px 20px;
+    margin: 25px 0;
+}
+
+.article-note h4 {
+    color: var(--brand-dark);
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.article-note p {
+    font-size: 15px;
+    margin: 0;
+}
+
+
+/* ===== スマホ用 ===== */
+
+@media (max-width: 768px) {
+
+    .brand-article {
+        margin: 25px auto;
+    }
+
+    .brand-article h2 {
+        font-size: 22px;
+        margin-top: 30px;
+    }
+
+    .brand-article h3 {
+        font-size: 18px;
+    }
+
+    .brand-article p {
+        font-size: 15px;
+    }
+
+    .article-note {
+        padding: 12px;
+    }
+
+}
+
+/* 製造ブキ一覧と記事の区切り線 */
+
+.brand-divider {
+    width: 100%;
+    border: none;
+    border-top: 1px solid var(--brand-border);
+    margin: 30px 0;
+}
+
+.red-text {
+    color: #cc3333;
+}
+
+.bold-text {
+    font-weight: bold;
+}
+
+.underline-text {
+    text-decoration: underline;
+}
+
+/* ===== 本文中のブキアイコン ===== */
+
+.weapon-inline {
+    white-space: nowrap;
+}
+
+.brand-detail .weapon-inline img {
+    display: inline-block;
+    height: 1.2em;
+    width: auto;
+    max-width: none;
+
+    object-fit: contain;
+    vertical-align: middle;
+    transform: translateY(-2px);
+    margin: 0 3px 0 0;
+}

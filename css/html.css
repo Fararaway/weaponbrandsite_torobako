@@ -1603,3 +1603,123 @@ body {
 
 }
 
+/* ===== メーカー紹介文 ===== */
+
+.brand-introduction {
+    text-align: center;
+    margin: 20px auto 30px;
+}
+
+.brand-introduction blockquote {
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+.brand-source {
+    font-size: 12px;
+    color: #777777;
+}
+
+.brand-source a {
+    color: #777777;
+    transition: color 0.3s;
+}
+
+.brand-source a:hover {
+    color: #847cff;
+}
+
+
+/* ===== メーカー別 製造ブキ一覧 ===== */
+
+.brand-weapon-panel {
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.brand-weapon-panel summary {
+    background-color: #e5e2ff;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease-out;
+}
+
+.brand-weapon-panel summary:hover {
+    background-color: #d2ccff;
+}
+
+.brand-weapon-panel[open] summary {
+    background-color: #847cff;
+    color: white;
+}
+
+
+/* ブキの並び方 */
+
+.brand-weapon-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    padding: 15px;
+}
+
+
+/* ブキごとのマス */
+
+.brand-weapon-item {
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+}
+
+
+/* ブキ画像 */
+
+.brand-detail .brand-weapon-item img {
+    width: 100%;
+    max-width: 120px;
+    height: 80px;
+    object-fit: contain;
+    margin: 0 auto 5px;
+}
+
+
+/* ブキ名 */
+
+.brand-weapon-item span {
+    font-size: 14px;
+}
+
+
+/* ===== スマホ用 ===== */
+
+@media (max-width: 768px) {
+
+    .brand-introduction blockquote {
+        font-size: 15px;
+    }
+
+    .brand-weapon-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .brand-detail .brand-weapon-item img {
+        height: 55px;
+    }
+
+    .brand-weapon-item span {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+}
+

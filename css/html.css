@@ -2066,3 +2066,19 @@ body {
 .article-photo-grid-two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+
+/* 引用パネルの出典表示 */
+
+.article-note-source {
+    font-size: 12px;
+    font-weight: normal;
+    color: #777777;
+    text-align: right;
+    margin-top: 8px;
+}
+
+.article-note p {
+    font-size: 15px;
+    margin: 0;
+    font-style: italic;
+}

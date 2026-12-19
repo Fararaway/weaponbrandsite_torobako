@@ -2303,3 +2303,18 @@ body {
     transition-timing-function:
         cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* 2枚の画像を3列並びと同じサイズで中央配置 */
+
+.article-photo-grid-two.photo-pair-compact {
+    width: calc((100% - 24px) / 3 * 2 + 12px);
+    margin: 25px auto;
+}
+
+@media (max-width: 768px) {
+
+    .article-photo-grid-two.photo-pair-compact {
+        width: 100%;
+    }
+
+}

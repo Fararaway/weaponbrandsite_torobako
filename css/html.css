@@ -2244,7 +2244,7 @@ body {
 
 .carousel-track.no-transition,
 .carousel-track.no-transition .carousel-slide {
-    transition: none;
+    transition: none !important;
 }
 
 /* ========================================
@@ -2315,6 +2315,308 @@ body {
 
     .article-photo-grid-two.photo-pair-compact {
         width: 100%;
+    }
+
+}
+
+/* ========================================
+   メーカー詳細ページ：ギャラリー
+======================================== */
+
+.brand-gallery {
+    margin: 40px 0;
+}
+
+/* カードの並び */
+
+.gallery-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+
+    gap: 12px;
+}
+
+/* カード本体 */
+
+.gallery-card {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+
+    background-color: white;
+    border: 1px solid var(--brand-border, #cccccc);
+    border-radius: 8px;
+
+    font: inherit;
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease-out,
+        background-color 0.25s ease-out,
+        border-color 0.25s ease-out;
+}
+
+.gallery-card:hover {
+    transform: translateY(-3px);
+    background-color: var(--brand-pale, #f5f5f5);
+    border-color: var(--brand-color, #6F6AA8);
+}
+
+/* 画像を収める共通サイズの枠 */
+
+.gallery-thumb {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    background-color: #f3f3f3;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* 元の縦横比を維持して表示 */
+
+.brand-detail .gallery-thumb img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    max-width: none;
+
+    object-fit: contain;
+    margin: 0;
+}
+
+/* カード内の注釈 */
+
+.gallery-caption {
+    display: block;
+
+    padding: 8px 3px 3px;
+
+    font-size: 12px;
+    line-height: 1.5;
+    color: #555555;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   画像の拡大表示
+======================================== */
+
+.gallery-dialog {
+    position: fixed;
+
+    width: fit-content;
+    max-width: 94vw;
+    max-height: 90vh;
+
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+
+    background-color: #ffffff;
+    overflow: auto;
+}
+
+/* 拡大時の後ろの暗い背景 */
+
+.gallery-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* 拡大された画像 */
+
+.gallery-dialog-image {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: min(86vw, 1200px);
+    max-height: 75vh;
+
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+/* 拡大時の注釈 */
+
+.gallery-dialog-caption {
+    font-size: 13px;
+    color: #555555;
+    text-align: center;
+
+    padding: 10px 5px 0;
+    overflow-wrap: anywhere;
+}
+
+/* 閉じるボタン */
+
+.gallery-close {
+    display: block;
+
+    margin: 0 0 8px auto;
+
+    background: none;
+    border: none;
+
+    font-size: 24px;
+    color: #555555;
+    cursor: pointer;
+}
+
+/* 拡大時のフェードイン */
+
+.gallery-dialog[open] {
+    animation: gallery-fade 0.25s ease-out;
+}
+
+@keyframes gallery-fade {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-card {
+        transition: none;
+    }
+
+    .gallery-dialog[open] {
+        animation: none;
+    }
+}
+
+/* ========================================
+   スマホ用
+======================================== */
+
+@media (max-width: 768px) {
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .gallery-caption {
+        font-size: 11px;
+    }
+
+}
+
+/* ===== メーカー詳細ページ：末尾の補足情報 ===== */
+
+.page-end-info {
+    margin: 40px 0 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--brand-border);
+    font-size: 13px;
+    line-height: 1.8;
+    color: #555;
+}
+
+.page-end-info h3 {
+    font-size: 16px;
+    color: var(--brand-color);
+    margin: 0 0 15px;
+}
+
+/* 注意書き */
+
+.page-end-notice {
+    padding: 12px 15px;
+    background-color: var(--brand-pale);
+    border-radius: 6px;
+}
+
+/* 連絡窓口・関連動画の横並び */
+
+.page-end-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+.page-end-grid h4 {
+    font-size: 14px;
+    color: var(--brand-dark);
+    margin: 0 0 8px;
+}
+
+.page-end-contact p {
+    margin: 0 0 8px;
+    font-size: 13px;
+}
+
+.page-end-info a {
+    color: var(--brand-color);
+    text-decoration: none;
+}
+
+/* 関連動画 */
+
+.page-end-video-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: opacity 0.3s ease-out;
+}
+
+.page-end-video-link:hover {
+    opacity: 0.7;
+}
+
+.brand-detail .page-end-video-link img {
+    width: 150px;
+    max-width: 40%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 5px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.page-end-video-link small {
+    display: block;
+    color: #888;
+    font-size: 11px;
+}
+
+/* 最終更新日 */
+
+.page-end-date {
+    text-align: right;
+    font-size: 11px;
+    color: #888;
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+}
+
+/* スマホ用 */
+
+@media (max-width: 768px) {
+
+    .page-end-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
 }

@@ -1,5 +1,11 @@
 document.querySelectorAll(".brand-carousel").forEach(carousel => {
 
+    // 二重読み込み防止
+
+    if (carousel.dataset.initialized === "true") return;
+
+    carousel.dataset.initialized = "true";
+
     const track = carousel.querySelector(".carousel-track");
     const prev = carousel.querySelector(".carousel-prev");
     const next = carousel.querySelector(".carousel-next");
@@ -10,14 +16,16 @@ document.querySelectorAll(".brand-carousel").forEach(carousel => {
 
     if (total === 0) return;
 
-    // アニメーションの時間（ミリ秒）
+    // アニメーション時間（ミリ秒）
+
     const duration = 600;
 
     carousel.style.setProperty(
         "--carousel-duration", `${duration}ms`
     );
 
-    // ループ用に画像を前後へ複製
+    // ループ用の画像を前後に複製
+
     if (total > 1) {
 
         track.prepend(
@@ -34,8 +42,10 @@ document.querySelectorAll(".brand-carousel").forEach(carousel => {
 
     let current = total > 1 ? total : 0;
     let moving = false;
+    let queuedDirection = 0;
 
     // 画像の位置・サイズ・クレジットを更新
+
     function updateCarousel() {
 
         track.style.setProperty("--slide-index", current);
@@ -57,7 +67,8 @@ document.querySelectorAll(".brand-carousel").forEach(carousel => {
 
     }
 
-    // 最初の画像を表示
+    // 初期表示
+
     track.classList.add("no-transition");
 
     updateCarousel();
@@ -67,69 +78,159 @@ document.querySelectorAll(".brand-carousel").forEach(carousel => {
     track.classList.remove("no-transition");
 
     // 左右への移動
+
     function moveCarousel(direction) {
 
-        if (moving || total <= 1) return;
+        if (total <= 1) return;
+
+        if (moving) {
+
+            queuedDirection = direction;
+            return;
+
+        }
 
         moving = true;
-        current += direction;
 
-        updateCarousel();
+        let finished = false;
+        let timer;
 
-        const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches;
+        // アニメーション終了後の処理
 
-        setTimeout(() => {
+        function finishMove() {
 
-            // 画像の終端に達した場合のループ処理
+            if (finished) return;
+
+            finished = true;
+
+            clearTimeout(timer);
+
+            track.removeEventListener(
+                "transitionend", onTransitionEnd
+            );
+
+            // 一周した場合の位置補正
+
             if (current < total || current >= total * 2) {
 
                 track.classList.add("no-transition");
 
-                current = total + (current % total);
+                current =
+                    total + ((current % total) + total) % total;
 
                 updateCarousel();
 
                 void track.offsetWidth;
 
-                track.classList.remove("no-transition");
+                void getComputedStyle(track).transform;
 
             }
 
-            moving = false;
+            // 位置補正が反映された後に操作を再開
 
-        }, reducedMotion ? 0 : duration + 30);
+            requestAnimationFrame(() => {
+
+                requestAnimationFrame(() => {
+
+                    track.classList.remove("no-transition");
+
+                    moving = false;
+
+                    if (queuedDirection !== 0) {
+
+                        const direction = queuedDirection;
+
+                        queuedDirection = 0;
+
+                        moveCarousel(direction);
+
+                    }
+
+                });
+
+            });
+
+        }
+
+        // アニメーションの終了を検知
+
+        function onTransitionEnd(event) {
+
+            if (
+                event.target === track &&
+                event.propertyName === "transform"
+            ) {
+
+                finishMove();
+
+            }
+
+        }
+
+        track.addEventListener(
+            "transitionend", onTransitionEnd
+        );
+
+        current += direction;
+
+        updateCarousel();
+
+        // 端末のアニメーション設定に対応
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (reducedMotion) {
+
+            finishMove();
+
+        } else {
+
+            timer = setTimeout(
+                finishMove, duration + 150
+            );
+
+        }
 
     }
 
+    // 左右の矢印
+
     prev.addEventListener("click", () => {
+
         moveCarousel(-1);
+
     });
 
     next.addEventListener("click", () => {
+
         moveCarousel(1);
-    });
-
-    // 左右の画像をクリックして移動
-
-slides.forEach((slide, index) => {
-
-    slide.addEventListener("click", () => {
-
-        if (index === current - 1) {
-            moveCarousel(-1);
-        }
-
-        if (index === current + 1) {
-            moveCarousel(1);
-        }
 
     });
 
-});
+    // 左右の画像を直接クリック
 
-    // 画像が1枚だけの場合は矢印を非表示
+    slides.forEach((slide, index) => {
+
+        slide.addEventListener("click", () => {
+
+            if (index === current - 1) {
+
+                moveCarousel(-1);
+
+            } else if (index === current + 1) {
+
+                moveCarousel(1);
+
+            }
+
+        });
+
+    });
+
+    // 画像が1枚の場合は矢印を非表示
+
     if (total === 1) {
 
         prev.hidden = true;

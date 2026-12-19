@@ -2084,5 +2084,222 @@ body {
 }
 
 .muted-text {
-    opacity: 0.2;
+    opacity: 0.1;
+}
+
+/* 画像1枚を中央に配置 */
+
+.article-photo-single.photo-center {
+    grid-column: 2;
+}
+
+/* ========================================
+   メーカー詳細ページ：画像カルーセル
+======================================== */
+
+.brand-carousel {
+    --slide-width: 44%;      /* 中央画像の横幅 */
+    --slide-step: 34%;       /* 画像同士の中心間距離 */
+    --side-scale: 0.58;      /* 左右画像の縮小率 */
+    --carousel-duration: 400ms;
+
+    width: 100%;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+.carousel-body {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    align-items: center;
+}
+
+/* 画像の表示範囲 */
+
+.carousel-viewport {
+    grid-column: 2;
+    grid-row: 1;
+
+    overflow: hidden;
+    min-width: 0;
+}
+
+.carousel-track {
+    display: flex;
+    align-items: center;
+
+    --slide-index: 0;
+
+    transform: translateX(
+        calc(
+            (100% - var(--slide-width)) / 2
+            - var(--slide-index) * var(--slide-step)
+        )
+    );
+
+    transition:
+        transform var(--carousel-duration) ease-in-out;
+}
+
+/* 各画像の表示領域 */
+
+.carousel-slide {
+    position: relative;
+
+    flex: 0 0 var(--slide-width);
+    min-width: 0;
+
+    aspect-ratio: 16 / 9;
+
+    margin: 0;
+    margin-right: calc(var(--slide-step) - var(--slide-width));
+
+    opacity: 0.55;             /* 左右画像の不透明度 */
+    transform: scale(var(--side-scale));
+
+    transition:
+        transform var(--carousel-duration) ease-in-out,
+        opacity var(--carousel-duration) ease-in-out;
+}
+
+/* 中央にある画像 */
+
+.carousel-slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+}
+
+/* 写真 */
+
+.brand-detail .carousel-slide img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+
+    margin: 0;
+    object-fit: contain;
+
+    border-radius: 6px;
+}
+
+/* メーカーロゴ専用 */
+
+.brand-detail .carousel-logo img {
+    inset: 15%;
+    width: 70%;
+    height: 70%;
+
+    object-fit: contain;
+}
+
+/* 左右の操作ボタン */
+
+.carousel-arrow {
+    grid-row: 1;
+
+    background: transparent;
+    border: none;
+
+    color: var(--brand-color, #6F6AA8);
+    font-size: 24px;
+
+    cursor: pointer;
+    transition: transform 0.2s ease-out;
+}
+
+.carousel-prev {
+    grid-column: 1;
+}
+
+.carousel-next {
+    grid-column: 3;
+}
+
+.carousel-arrow:hover {
+    transform: scale(1.15);
+}
+
+.carousel-arrow[hidden] {
+    display: none;
+}
+
+/* クレジット表記 */
+
+.carousel-credit {
+    min-height: 18px;
+    margin-top: 6px;
+
+    font-size: 11px;
+    color: #777777;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* ループ時の位置補正用 */
+
+.carousel-track.no-transition,
+.carousel-track.no-transition .carousel-slide {
+    transition: none;
+}
+
+/* ========================================
+   スマホ用
+======================================== */
+
+@media (max-width: 768px) {
+
+    .brand-carousel {
+        --slide-width: 52%;
+        --slide-step: 37%;
+        --side-scale: 0.42;
+    }
+
+    .carousel-body {
+        grid-template-columns: 24px minmax(0, 1fr) 24px;
+    }
+
+    .carousel-arrow {
+        font-size: 18px;
+        padding: 0;
+    }
+
+    .carousel-credit {
+        font-size: 10px;
+    }
+
+}
+
+/* アニメーションを減らす端末設定への対応 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .carousel-track,
+    .carousel-slide,
+    .carousel-arrow {
+        transition: none;
+    }
+
+}
+
+/* 左右の画像へのホバー演出 */
+
+.carousel-slide:not(.is-active) {
+    cursor: pointer;
+}
+
+.carousel-slide:not(.is-active):hover {
+    opacity: 0.85;
+}
+
+/* カルーセルのイージング調整 */
+
+.carousel-track,
+.carousel-slide {
+    transition-timing-function:
+        cubic-bezier(0.22, 1, 0.36, 1);
 }

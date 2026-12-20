@@ -2681,3 +2681,107 @@ body {
     }
 
 }
+
+/* ===== スマホ：画像1枚の場合のサイズ調整 ===== */
+
+@media (max-width: 768px) {
+
+    /* 通常の画像横並び */
+
+    .article-photo-grid > .article-photo-single:only-child {
+        grid-column: 1 / -1;
+        width: 88%;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    /* 5枚横並び用 */
+
+    .article-photo-five > figure:only-child {
+        flex: 0 0 88%;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+}
+
+/* ===== カルーセル：矢印の図形化 ===== */
+
+.brand-carousel .carousel-arrow {
+    font-size: 0;
+    line-height: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--brand-color);
+}
+
+.brand-carousel .carousel-arrow::before {
+    content: "";
+    width: 0;
+    height: 0;
+
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+}
+
+/* 左向き */
+
+.brand-carousel .carousel-prev::before {
+    border-right: 19px solid currentColor;
+}
+
+/* 右向き */
+
+.brand-carousel .carousel-next::before {
+    border-left: 19px solid currentColor;
+}
+
+/* 画像が1枚だけの場合 */
+
+.brand-carousel .carousel-arrow[hidden] {
+    display: none;
+}
+
+/* スマホ用の矢印サイズ */
+
+@media (max-width: 768px) {
+
+    .brand-carousel .carousel-arrow::before {
+        border-top-width: 8px;
+        border-bottom-width: 8px;
+    }
+
+    .brand-carousel .carousel-prev::before {
+        border-right-width: 13px;
+    }
+
+    .brand-carousel .carousel-next::before {
+        border-left-width: 13px;
+    }
+
+}
+
+/* ===== カルーセル：中央のメーカーロゴを拡大 ===== */
+
+.brand-detail .carousel-slide.carousel-logo img {
+    transition: transform var(--carousel-duration)
+                cubic-bezier(.22, 1, .36, 1);
+}
+
+/* 中央に表示されている場合 */
+
+.brand-detail .carousel-slide.carousel-logo.is-active img {
+    transform: scale(1.25);
+}
+
+/* アニメーション軽減設定への対応 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .brand-detail .carousel-slide.carousel-logo img {
+        transition: none;
+    }
+
+}

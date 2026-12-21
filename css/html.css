@@ -1749,6 +1749,8 @@ body {
             rgba(229, 226, 255, 0.5)
         ),
         url("../images/TP_background_brandpage.png");
+
+        background-repeat: repeat, repeat-y;
 }
 
 /* ===== メーカー単独ページ 共通配色 ===== */

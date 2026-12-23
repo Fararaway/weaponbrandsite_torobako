@@ -2820,3 +2820,11 @@ body {
     line-height: 1.6;
     text-align: center;
 }
+
+/* 縦長画像・中央配置 */
+.brand-detail .article-photo-grid .photo-portrait img {
+    aspect-ratio: auto;
+    width: 60%;
+    height: auto;
+    margin: 0 auto;
+}

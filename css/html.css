@@ -2905,3 +2905,268 @@ body {
         min-width: min(10em, 100%);
     }
 }
+
+/* ===== 資料集：巻物の揺れ ===== */
+
+.nav-scroll {
+    /* 揺れの支点 */
+    transform-origin: 50% 15%;
+}
+
+/* ホバー時に1回だけ再生 */
+.nav-archive:hover .nav-scroll,
+.nav-archive:focus-visible .nav-scroll {
+    animation: scrollRing 0.75s ease-in-out;
+}
+
+/* 鈴を鳴らすような減衰アニメーション */
+@keyframes scrollRing {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    12% {
+        transform: rotate(-12deg);
+    }
+
+    28% {
+        transform: rotate(10deg);
+    }
+
+    44% {
+        transform: rotate(-7deg);
+    }
+
+    60% {
+        transform: rotate(5deg);
+    }
+
+    76% {
+        transform: rotate(-3deg);
+    }
+
+    90% {
+        transform: rotate(1.5deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+
+}
+
+/* スマホ用の支点調整 */
+@media (max-width: 768px) {
+
+    .nav-scroll {
+        transform-origin: 50% 22%;
+    }
+
+}
+
+/* アニメーション軽減設定 */
+@media (prefers-reduced-motion: reduce) {
+
+    .nav-archive:hover .nav-scroll,
+    .nav-archive:focus-visible .nav-scroll {
+        animation: none;
+    }
+
+}
+
+/* ==========================================================================
+   資料集
+   ========================================================================== */
+
+/* ===== セクション全体 ===== */
+
+.archive-section {
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 20px;
+    margin: 20px;
+    padding: 20px;
+}
+
+/* 見出し・キャプション */
+
+.archive-section > h2,
+.archive-section > p {
+    text-align: center;
+}
+
+/* ===== パネル一覧 ===== */
+
+.archive-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    gap: 18px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+/* ===== パネル本体 ===== */
+
+.archive-card {
+    position: relative;
+    display: block;
+
+    /* 横3枚分の幅 */
+    width: calc((100% - 36px) / 3);
+
+    aspect-ratio: 2 / 1;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    isolation: isolate;
+}
+
+/* 画像共通設定 */
+
+.archive-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* ===== 通常時の画像 ===== */
+
+.archive-card .archive-normal {
+    position: relative;
+    z-index: 0;
+}
+
+/* ===== ホバー時の画像 ===== */
+
+.archive-card .archive-hover {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+    opacity: 0;
+
+    transition: opacity 0.35s ease-out;
+}
+
+/* マウスを乗せた時 */
+
+@media (hover: hover) {
+
+    .archive-card:hover .archive-hover {
+        opacity: 1;
+    }
+
+}
+
+/* キーボード操作・タップ時 */
+
+.archive-card:focus-visible .archive-hover,
+.archive-card:active .archive-hover {
+    opacity: 1;
+}
+
+/* ===== スマホ対応 ===== */
+
+@media (max-width: 768px) {
+
+    .archive-section {
+        margin: 10px 0;
+        padding: 12px 10px;
+        border-radius: 16px;
+    }
+
+    .archive-section > h2 {
+        font-size: clamp(17px, 5vw, 22px);
+        margin: 8px 0;
+    }
+
+    .archive-section > p {
+        font-size: 14px;
+        margin: 0 0 16px;
+    }
+
+    .archive-list {
+        flex-direction: column;
+        gap: 12px;
+
+        margin-top: 18px;
+        margin-bottom: 6px;
+    }
+
+    .archive-card {
+        width: 100%;
+        max-width: 360px;
+    }
+
+}
+
+/* ===== アニメーション軽減設定 ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .archive-card .archive-hover {
+        transition: none;
+    }
+
+}
+
+/* 資料集共通。html.css の後に読み込む */
+.brand-page[data-brand="another"] {
+    --brand-color: #B5ABF5;
+    --brand-light: #E5E2FF;
+    --brand-pale: #F6F5FF;
+    --brand-border: #D4CFF3;
+    --brand-dark: #493F76;
+    --brand-hover: #A79BEF;
+    --brand-text: #211B42;
+    min-height: 100vh;
+    margin: 0;
+}
+[data-brand="another"] .brand-detail {
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+[data-brand="another"] h1 {
+    color: var(--brand-dark);
+    font-size: clamp(24px, 4vw, 32px);
+    margin: 12px 0;
+}
+[data-brand="another"] .brand-article { text-align: left; }
+[data-brand="another"] .another-links {
+    list-style: none;
+    margin: 0;
+    padding: 0 16px;
+}
+[data-brand="another"] .another-links li { padding: 14px 0; }
+[data-brand="another"] .another-links li + li {
+    border-top: 1px solid var(--brand-border);
+}
+[data-brand="another"] .another-links a,
+[data-brand="another"] .brand-article a:hover,
+[data-brand="another"] .page-end-info a,
+[data-brand="another"] .page-end-info h3 {
+    color: var(--brand-dark);
+    font-weight: bold;
+    text-underline-offset: 4px;
+}
+[data-brand="another"] .another-links a::after { content: " ↗"; }
+[data-brand="another"] .another-links a:hover { text-decoration: underline; }
+[data-brand="another"] .another-links p {
+    margin: 4px 0 0;
+    font-size: 0.94rem;
+    line-height: 1.7;
+}
+[data-brand="another"] .article-note p { font-style: normal; }
+@media (max-width: 768px) {
+    [data-brand="another"] .brand-detail { margin: 10px 0; padding: 16px 12px; }
+    [data-brand="another"] .brand-weapon-panel summary { font-size: 16px; }
+    [data-brand="another"] .another-links { padding: 0 12px; }
+}

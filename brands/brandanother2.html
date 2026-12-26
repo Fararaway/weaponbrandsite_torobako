@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ブキメーカー以外の企業 | トロバコ</title>
+    <link rel="stylesheet" href="../css/html.css">
+    <link rel="stylesheet" href="../css/another.css">
+    <style>
+        /* 単体プレビュー用。共通CSSに指定がある場合はそちらを優先 */
+        @layer preview {
+            * { box-sizing: border-box; }
+            body {
+                    margin: 0;
+                    background: #f2f0ff;
+                }
+            main,header { max-width:1200px; margin:auto; }
+            .brand-page[data-brand="another"] {
+                --brand-color:#b5abf5; --brand-light:#e5e2ff; --brand-pale:#f6f5ff;
+                --brand-border:#d4cff3; --brand-dark:#493f76; --brand-hover:#a79bef;
+                --brand-text:#292246;
+            }
+            .brand-detail { margin:20px; padding:22px; background:white; border:2px solid var(--brand-color); border-radius:20px; }
+            h1 { font-size:clamp(21px,3vw,30px); text-align:center; }
+            .brand-article { line-height:1.9; }
+            .brand-article h2 { border-left:5px solid var(--brand-color); padding-left:15px; font-size:24px; }
+            .brand-article h3 { border-bottom:1px solid var(--brand-border); color:var(--brand-dark); padding-bottom:6px; font-size:19px; }
+            .brand-divider { border:0; border-top:1px solid var(--brand-border); margin:28px 0; }
+            .weapon-group { border:1px solid var(--brand-border); border-radius:10px; overflow:hidden; }
+            summary { background:var(--light-color); padding:14px; font-size:18px; font-weight:bold; cursor:pointer; }
+            details[open] summary,summary:hover { background:var(--main-color); }
+            .gallery-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+            .gallery-card { display:block; background:white; border:1px solid var(--brand-border); border-radius:8px; padding:8px; cursor:pointer; transition:.2s; }
+            .gallery-card:hover { background:var(--brand-pale); transform:translateY(-3px); }
+            .gallery-thumb { display:block; aspect-ratio:4/3; }
+            .gallery-thumb img { display:block; width:100%; height:100%; object-fit:contain; }
+            .gallery-caption { display:block; padding-top:8px; font-size:12px; color:#555; }
+            .gallery-dialog { border:0; border-radius:10px; max-width:94vw; padding:12px; }
+            .gallery-dialog::backdrop { background:#000c; }
+            .gallery-dialog-image { display:block; max-width:84vw; max-height:72vh; margin:auto; }
+            .gallery-close { display:block; margin:0 0 6px auto; background:none; border:none; cursor:pointer; font-size:24px; }
+            .gallery-dialog-caption { text-align:center; font-size:13px; margin-top:10px; }
+            .button { display:block; width:fit-content; margin:auto; background:var(--brand-color); padding:10px 22px; border-radius:8px; color:var(--brand-text); text-decoration:none; }
+            @media(max-width:700px) {
+                .brand-detail { margin:8px; padding:14px; }
+                .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            }
+        }
+
+        /* このページの追加スタイル */
+        .company-intro { text-align:center; line-height:1.9; }
+        #company-index, .company-entry { scroll-margin-top:20px; }
+        #company-index .weapon-group {
+            --light-color:var(--brand-light,#e5e2ff);
+            --main-color:var(--brand-color,#b5abf5);
+            --hover-color:var(--brand-hover,#a79bef);
+            border-color:var(--brand-border,#d4cff3);
+        }
+        #company-index summary { color:var(--brand-dark,#493f76); text-align:left; }
+        #company-index summary:hover, #company-index details[open] summary { color:#292246; }
+        #company-index ul {
+            display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));
+            list-style:none; margin:0; padding:10px; gap:6px;
+        }
+        #company-index li { margin:0; padding:0; }
+        #company-index a {
+            display:flex; align-items:center; gap:10px; padding:11px 14px; height:100%;
+            color:var(--brand-dark,#493f76); background:var(--brand-pale,#f6f5ff);
+            border-radius:5px; text-decoration:none; overflow-wrap:anywhere;
+        }
+        #company-index a::before { content:"›"; font:bold 21px Arial; }
+        #company-index a:hover,#company-index a:focus-visible { background:var(--brand-light,#e5e2ff); }
+        .company-entry { margin:38px 0; text-align:left; }
+        .company-entry + .company-entry { border-top:1px solid var(--brand-border,#d4cff3); padding-top:36px; }
+        .company-entry > h2 { margin-top:0; }
+        .company-entry .brand-gallery { margin:28px 0 16px; }
+        .company-entry .gallery-caption { width:100%; text-align:center; }
+        .company-back { display:block; width:fit-content; margin:18px 0 0 auto; font-size:13px; color:var(--brand-dark,#493f76); }
+        .company-entry .gallery-thumb .company-placeholder { background:#f6f5ff; }
+        body:has(#company-viewer[open]) { overflow:hidden; }
+    </style>
+</head>
+<body class="brand-page" data-brand="another">
+    <header class="site-header">
+        <a href="../index.html">
+            <img src="../images/TP_header.png" class="header-image" alt="トロバコ トップページへ"
+                 onerror="this.closest('header').hidden=true">
+        </a>
+    </header>
+
+    <main>
+        <section class="brand-detail">
+            <h1>ブキメーカー以外の企業</h1>
+            <p class="company-intro">ブキの製造は確認できないものの、情報が充実しているマイナーな企業についてまとめたページ（随時更新）</p>
+            <hr class="brand-divider">
+
+            <!-- 企業一覧は各社の id と h2 から自動生成。最初から開く場合は details に open を追加 -->
+            <nav id="company-index" aria-label="企業一覧">
+                <details class="weapon-group">
+                    <summary>企業一覧</summary>
+                    <ul></ul>
+                </details>
+            </nav>
+
+            <div class="brand-article">
+                <!--
+                    企業を追加するときは「企業ここから」から「企業ここまで」までを複製。
+                    id はページ内で重複しない半角英数字・ハイフンに変更。h2 がナビの表示名になる。
+                    画像を増やす場合は button 一組を複製。src、alt、gallery-caption を変更。
+                    画像が見つからないときは仮画像を表示。仮の企業名・本文は公開前に差し替える。
+                -->
+
+                <!-- ▼ 企業ここから -->
+                <section class="company-entry" id="company-01sekiyu">
+                    <h2>石油会社</h2>
+                    <p>シオノメ油田等、天然資源に関する施設に多くの広告が見られるため企業。</p>
+
+                    <div class="article-photo-grid">
+
+                        <figure class="article-photo-single">
+
+                            <img src="../images/brandpages/brandanother/parts_com1_1.webp"
+                                alt="シオノメ油田">
+
+                            <figcaption>
+                                シオノメ油田
+                            </figcaption>
+
+                        </figure>
+
+                        <figure class="article-photo-single">
+
+                            <img src="../images/brandpages/brandanother/parts_com1_2.webp"
+                                alt="ショッツル鉱山">
+
+                            <figcaption>
+                                ショッツル鉱山
+                            </figcaption>
+
+                        </figure>
+
+                        <figure class="article-photo-single">
+
+                            <img src="../images/brandpages/brandanother/parts_com1_3.webp"
+                                alt="ネギトロ炭鉱">
+
+                            <figcaption>
+                                ネギトロ炭鉱
+                            </figcaption>
+
+                        </figure>
+
+                    </div>
+
+                    <p>
+                        同社のロゴがプリントされたサーモンランの報酬ギア<span class="weapon-inline"><img src="../images/brandpages/brandanother/parts_com1_4.webp" alt="">フューエルブルゾン</span>は、有名な石油会社の制服と説明されており、名前も燃料を意味する“fuel”からとられている。
+                    </p>
+
+                    <div class="article-note">
+                        <h4>
+                            <span class="weapon-inline"><img src="../images/brandpages/brandanother/parts_com1_4.webp" alt="">フューエルブルゾン</span>
+                        </h4>
+                        <p>
+                            有名な石油会社の制服だが、なぜか街に出回っている。
+                        </p>
+                        <div class="article-note-source">
+                            ハイカラウォーカー
+                        </div>
+                    </div>
+
+                    <h3>作中での描写</h3>
+                    <p>ロゴや製品が確認できる場所、登場作品ごとの違いなどを記載する。</p>
+
+                    <!-- ▼ ギャラリー削除開始：不要な場合はこの行から削除終了の行まで削除 -->
+                    <section class="brand-gallery">
+                        <h3>ギャラリー</h3>
+                        <div class="gallery-grid">
+
+                            <button type="button" class="gallery-card" aria-haspopup="dialog">
+                                <span class="gallery-thumb">
+                                    <img src="../images/companies/company-01/01.webp" alt="企業ロゴ" loading="lazy">
+                                </span>
+                                <span class="gallery-caption">企業ロゴ</span>
+                            </button>
+
+                            <button type="button" class="gallery-card" aria-haspopup="dialog">
+                                <span class="gallery-thumb">
+                                    <img src="../images/companies/company-01/02.webp" alt="店舗の外観" loading="lazy">
+                                </span>
+                                <span class="gallery-caption">店舗の外観</span>
+                            </button>
+
+                            <button type="button" class="gallery-card" aria-haspopup="dialog">
+                                <span class="gallery-thumb">
+                                    <img src="../images/companies/company-01/03.webp" alt="ステージ内の看板" loading="lazy">
+                                </span>
+                                <span class="gallery-caption">ステージ内の看板</span>
+                            </button>
+
+                            <button type="button" class="gallery-card" aria-haspopup="dialog">
+                                <span class="gallery-thumb">
+                                    <img src="../images/companies/company-01/04.webp" alt="関連製品" loading="lazy">
+                                </span>
+                                <span class="gallery-caption">関連製品</span>
+                            </button>
+
+                        </div>
+                    </section>
+                    <!-- ▲ ギャラリー削除終了 -->
+
+                    <a class="company-back" href="#company-index">↑ 企業一覧に戻る</a>
+                </section>
+                <!-- ▲ 企業ここまで -->
+
+                <!-- ▼ 企業ここから -->
+                <section class="company-entry" id="company-02">
+                    <h2>企業名 02</h2>
+                    <p>ここに企業の概要や、主な事業内容を記載する。</p>
+
+                    <h3>作中での描写</h3>
+                    <p>ロゴや製品が確認できる場所、登場作品ごとの違いなどを記載する。</p>
+
+                    <!-- ▼ ギャラリー削除開始：不要な場合はこの行から削除終了の行まで削除 -->
+                    <section class="brand-gallery">
+                        <h3>ギャラリー</h3>
+                        <div class="gallery-grid">
+
+                            <button type="button" class="gallery-card" aria-haspopup="dialog">
+                                <span class="gallery-thumb">
+                                    <img src="../images/companies/company-02/01.webp" alt="企業ロゴ" loading="lazy">
+                                </span>
+                                <span class="gallery-caption">企業ロゴ</span>
+                            </button>
+
+                            <button type="button" class="gallery-card" aria-haspopup="dialog">
+                                <span class="gallery-thumb">
+                                    <img src="../images/companies/company-02/02.webp" alt="店舗の外観" loading="lazy">
+                                </span>
+                                <span class="gallery-caption">店舗の外観</span>
+                            </button>
+
+                            <button type="button" class="gallery-card" aria-haspopup="dialog">
+                                <span class="gallery-thumb">
+                                    <img src="../images/companies/company-02/03.webp" alt="ステージ内の看板" loading="lazy">
+                                </span>
+                                <span class="gallery-caption">ステージ内の看板</span>
+                            </button>
+
+                            <button type="button" class="gallery-card" aria-haspopup="dialog">
+                                <span class="gallery-thumb">
+                                    <img src="../images/companies/company-02/04.webp" alt="関連製品" loading="lazy">
+                                </span>
+                                <span class="gallery-caption">関連製品</span>
+                            </button>
+
+                        </div>
+                    </section>
+                    <!-- ▲ ギャラリー削除終了 -->
+
+                    <a class="company-back" href="#company-index">↑ 企業一覧に戻る</a>
+                </section>
+                <!-- ▲ 企業ここまで -->
+
+                <!-- ▼ 企業ここから -->
+                <section class="company-entry" id="company-03">
+                    <h2>企業名 03</h2>
+                    <p>ここに企業の概要や、主な事業内容を記載する。</p>
+
+                    <h3>作中での描写</h3>
+                    <p>ロゴや製品が確認できる場所、登場作品ごとの違いなどを記載する。</p>
+
+                    <!-- ▼ ギャラリー削除開始：不要な場合はこの行から削除終了の行まで削除 -->
+                    <section class="brand-gallery">
+                        <h3>ギャラリー</h3>
+                        <div class="gallery-grid">
+
+                            <button type="button" class="gallery-card" aria-haspopup="dialog">
+                                <span class="gallery-thumb">
+                                    <img src="../images/companies/company-03/01.webp" alt="企業ロゴ" loading="lazy">
+                                </span>
+                                <span class="gallery-caption">企業ロゴ</span>
+                            </button>
+
+                            <button type="button" class="gallery-card" aria-haspopup="dialog">
+                                <span class="gallery-thumb">
+                                    <img src="../images/companies/company-03/02.webp" alt="店舗の外観" loading="lazy">
+                                </span>
+                                <span class="gallery-caption">店舗の外観</span>
+                            </button>
+
+                            <button type="button" class="gallery-card" aria-haspopup="dialog">
+                                <span class="gallery-thumb">
+                                    <img src="../images/companies/company-03/03.webp" alt="ステージ内の看板" loading="lazy">
+                                </span>
+                                <span class="gallery-caption">ステージ内の看板</span>
+                            </button>
+
+                            <button type="button" class="gallery-card" aria-haspopup="dialog">
+                                <span class="gallery-thumb">
+                                    <img src="../images/companies/company-03/04.webp" alt="関連製品" loading="lazy">
+                                </span>
+                                <span class="gallery-caption">関連製品</span>
+                            </button>
+
+                        </div>
+                    </section>
+                    <!-- ▲ ギャラリー削除終了 -->
+
+                    <a class="company-back" href="#company-index">↑ 企業一覧に戻る</a>
+                </section>
+                <!-- ▲ 企業ここまで -->
+            </div>
+
+            <hr class="brand-divider">
+            <a href="../index.html#archive" class="button">資料集に戻る</a>
+        </section>
+    </main>
+
+    <!-- 全社共通。企業を増やしても下記は複製不要。gallery.js の追加読み込みも不要 -->
+    <dialog class="gallery-dialog" id="company-viewer" aria-labelledby="company-caption">
+        <button class="gallery-close" type="button" aria-label="閉じる" autofocus>×</button>
+        <img class="gallery-dialog-image" alt="">
+        <div class="gallery-dialog-caption" id="company-caption"></div>
+    </dialog>
+
+    <script>
+    (() => {
+        const menu = document.querySelector('#company-index details');
+        const list = menu.querySelector('ul');
+        const viewer = document.querySelector('#company-viewer');
+        const photo = viewer.querySelector('img');
+        const caption = viewer.querySelector('#company-caption');
+
+        // 企業一覧を本文の掲載順に作成
+        document.querySelectorAll('.company-entry').forEach(company => {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = '#' + company.id;
+            link.textContent = company.querySelector('h2').textContent.trim();
+            item.append(link);
+            list.append(item);
+            company.querySelector('.company-back')?.addEventListener('click', () => {
+                menu.open = true;
+                link.focus({preventScroll:true});
+            });
+        });
+        if (location.hash === '#company-index') menu.open = true;
+
+        // 画像未配置時の見本。src の画像が読み込めればそのまま表示
+        function placeholder(img) {
+            if (img.classList.contains('company-placeholder')) return;
+            img.classList.add('company-placeholder');
+            const icon = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#f6f5ff"/><g fill="none" stroke="#afa5db" stroke-width="10" stroke-linejoin="round"><rect x="315" y="210" width="170" height="122" rx="12"/><circle cx="435" cy="245" r="12"/><path d="M316 310l51-49 44 44 25-22 47 44"/></g><text x="400" y="403" text-anchor="middle" font-size="30" font-family="sans-serif" fill="#766d98">画像未設定</text></svg>';
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(icon);
+        }
+        document.querySelectorAll('.company-entry .gallery-card').forEach(card => {
+            const img = card.querySelector('img');
+            img.addEventListener('error', () => placeholder(img), {once:true});
+            if (img.complete && !img.naturalWidth) placeholder(img);
+            card.addEventListener('click', () => {
+                photo.src = img.src;
+                photo.alt = img.alt;
+                caption.textContent = card.querySelector('.gallery-caption').textContent.trim();
+                viewer.showModal();
+            });
+        });
+        viewer.querySelector('button').onclick = () => viewer.close();
+        viewer.addEventListener('click', event => {
+            if (event.target === viewer) viewer.close();
+        });
+    })();
+    </script>
+</body>
+</html>

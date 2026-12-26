@@ -25,9 +25,34 @@
             <div class="brand-article">
                 <h2>公式情報</h2>
 
-                <h3>公式Twitter</h3>
-
                 <!-- パネルの追加は details から /details までを複製。初期状態で閉じる場合は open を削除 -->
+                <details class="brand-weapon-panel">
+                    <summary>公式SNS</summary>
+                    <ul class="another-links">
+                        <!-- リンクの追加は li から /li までを複製 -->
+                        <li>
+                            <a href="https://x.com/SplatoonJP"
+                               target="_blank" rel="noopener noreferrer"><span class="weapon-inline"><img src="../images/parts/parts_Twicon_JP.webp" alt="">日本公式アカウント</span></a>
+                        </li>
+
+                        <li>
+                            <a href="https://x.com/SplatoonNA"
+                               target="_blank" rel="noopener noreferrer"><span class="weapon-inline"><img src="../images/parts/parts_Twicon_NA.webp" alt="">北米公式アカウント</span></a>
+                        </li>
+
+                        <li>
+                            <a href="https://x.com/Splatoon_FRA"
+                               target="_blank" rel="noopener noreferrer"><span class="weapon-inline"><img src="../images/parts/parts_Twicon_FR.webp" alt="">フランス公式アカウント</span></a>
+                        </li>
+
+                        <li>
+                            <a href="https://x.com/Splatoon_Nordic"
+                               target="_blank" rel="noopener noreferrer"><span class="weapon-inline"><img src="../images/parts/parts_Twicon_Nordic.webp" alt="">北欧公式アカウント</span></a>
+                        </li>
+                        
+                    </ul>
+                </details>
+
                 <details class="brand-weapon-panel">
                     <summary>公式サイト</summary>
                     <ul class="another-links">
@@ -169,6 +194,364 @@
 
                     </ul>
                 </details>
+
+                <h2>書籍</h2>
+                <hr class="brand-divider">
+                <p style="text-align: center; font-size: 13px; color: #888;">
+                    画像をクリックで公式ページへ
+                </p>
+                <div class="artbook-grid">
+
+                    <!-- イカすアートブック -->
+                    <figure class="artbook-item">
+                        <a href="https://www.kadokawa.co.jp/product/301508001220"
+                        class="artbook-link"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                            <span class="artbook-cover">
+                                <img src="../images/parts/parts_イカすアートブック.webp"
+                                    alt="スプラトゥーン イカすアートブック"
+                                    loading="lazy">
+                            </span>
+                        </a>
+
+                        <figcaption class="artbook-caption">
+                            スプラトゥーン<br>
+                            イカすアートブック
+                        </figcaption>
+                    </figure>
+
+                    <!-- イカすアートブック2 -->
+                    <figure class="artbook-item">
+                        <a href="https://www.kadokawa.co.jp/product/321706000291"
+                        class="artbook-link"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                            <span class="artbook-cover">
+                                <img src="../images/parts/parts_イカすアートブック2.webp"
+                                    alt="スプラトゥーン2 イカすアートブック"
+                                    loading="lazy">
+                            </span>
+                        </a>
+
+                        <figcaption class="artbook-caption">
+                            スプラトゥーン2<br>
+                            イカすアートブック
+                        </figcaption>
+                    </figure>
+
+                    <figure class="artbook-item">
+                        <a href="https://store-jp.nintendo.com/item/goods/VM_NSJ_8_B9AAA"
+                        class="artbook-link"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                            <span class="artbook-cover">
+                                <img src="../images/parts/parts_イカすアートブック3.webp"
+                                    alt="スプラトゥーン3 イカすアートブック"
+                                    loading="lazy">
+                            </span>
+                        </a>
+
+                        <figcaption class="artbook-caption">
+                            スプラトゥーン3 イカすアートブック
+                        </figcaption>
+                    </figure>
+
+                    <figure class="artbook-item">
+                        <a href="https://www.kadokawa.co.jp/product/321810000634"
+                        class="artbook-link"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                            <span class="artbook-cover">
+                                <img src="../images/parts/parts_ハイカラウォーカー.webp"
+                                    alt="ハイカラウォーカー"
+                                    loading="lazy">
+                            </span>
+                        </a>
+
+                        <figcaption class="artbook-caption">
+                            スプラトゥーン2<br>
+                            ハイカラウォーカー
+                        </figcaption>
+                    </figure>
+
+                    <figure class="artbook-item">
+                        <a href="https://store-jp.nintendo.com/item/goods/VM_NSJ_8_B9AAD"
+                        class="artbook-link"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                            <span class="artbook-cover">
+                                <img src="../images/parts/parts_バンカラウォーカー.webp"
+                                    alt="バンカラウォーカー"
+                                    loading="lazy">
+                            </span>
+                        </a>
+
+                        <figcaption class="artbook-caption">
+                            スプラトゥーン3<br>
+                            バンカラウォーカー
+                        </figcaption>
+                    </figure>
+
+                </div>
+
+                <h2>サウンドトラック</h2>
+                <hr class="brand-divider">
+                <!-- サウンドトラック：ここから -->
+                    <style>
+                    #tr-cds {
+                        --cd-height: 380px;
+                        --cd-lift: -24px;
+                        --cd-color: #537e88;
+                        display: grid;
+                        grid-template-columns: 42% minmax(0,1fr);
+                        align-items: center;
+                        max-width: 1000px;
+                        margin: 32px auto 48px;
+                        color: #30393b;
+                        line-height: 1.7;
+                    }
+                    #tr-cds * { box-sizing: border-box; }
+                    #tr-cds .tr-left { min-width: 0; container-type: inline-size; }
+                    #tr-cds .tr-rack {
+                        display:flex; justify-content:center; align-items:flex-end;
+                        gap:2px; padding:36px 0 0;
+                    }
+                    #tr-cds .tr-slot {
+                        display:block; flex:none; position:relative; padding:0;
+                        border:0; margin:0; background:none; cursor:pointer;
+                        border-radius:3px; outline-offset:3px;
+                        touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+                    }
+                    #tr-cds .tr-case {
+                        position:relative; display:block; padding:4px 3px;
+                        background:linear-gradient(90deg,#454747,#c8cbc7 5%,#676765 11%,#232523 84%,#8e908b 93%,#474940);
+                        border-radius:3px; pointer-events:none;
+                        box-shadow:0 0 0 1px #34373570,2px 0 4px #0003,0 3px 4px #0002;
+                        transition:transform .26s cubic-bezier(.22,.74,.24,1),box-shadow .26s;
+                    }
+                    #tr-cds .tr-case img {
+                        display:block; width:auto; height:var(--cd-height);
+                        height:min(var(--cd-height),calc(245cqw - 170px));
+                        margin:0; max-width:none; max-height:none; border-radius:0;
+                        box-shadow:none; filter:saturate(1.15) contrast(1.08) brightness(1.04);
+                    }
+                    #tr-cds .tr-case::after {
+                        content:""; position:absolute; inset:0; border-radius:inherit;
+                        background:linear-gradient(90deg,#0004,transparent 8%,#fff5 12%,transparent 19%,transparent 81%,#0002 90%,#fff5 95%,transparent),linear-gradient(155deg,#fff2,transparent 27%,#ffffff0d 45%,transparent 47%);
+                        box-shadow:inset 0 1px #fffc,inset 0 3px #0003,inset 0 -2px #0005,inset 0 -4px #fff5;
+                    }
+                    #tr-cds .tr-slot::before {
+                        content:""; position:absolute; inset:auto 0 0; height:4px;
+                        background:#0005; filter:blur(2px);
+                    }
+                    #tr-cds .tr-slot[aria-pressed=true]::after {
+                        content:""; position:absolute; bottom:6px; left:50%;
+                        width:7px; height:7px; border-radius:50%; background:var(--cd-color);
+                        transform:translateX(-50%);
+                    }
+                    #tr-cds .tr-slot:is([aria-pressed=true],:focus-visible) .tr-case {
+                        transform:translateY(var(--cd-lift));
+                        box-shadow:0 0 0 1px #0005,0 15px 12px -5px #0004,2px 3px 5px #0003;
+                    }
+                    @media(hover:hover) {
+                        #tr-cds .tr-slot:hover .tr-case {
+                            transform:translateY(var(--cd-lift));
+                            box-shadow:0 0 0 1px #0005,0 15px 12px -5px #0004,2px 3px 5px #0003;
+                        }
+                    }
+                    #tr-cds .tr-rail {
+                        height:12px; width:min(340px,96%); margin:auto;
+                        background:linear-gradient(#fff 14%,#e6e5df 27%,#c5c6c1 95%,#a9a9a3);
+                        box-shadow:0 6px 9px #26343424,0 16px 22px #15252510; border-radius:2px;
+                    }
+                    #tr-cds .tr-hint { text-align:center; font-size:12px; color:#738085; margin-top:26px; }
+                    #tr-cds .tr-panel {
+                        position:relative; margin-left:24px; padding:26px 28px;
+                        border:1px solid #dde4e4; border-radius:10px;
+                        background:white; box-shadow:0 6px 20px #243c4610; text-align:center;
+                    }
+                    #tr-cds .tr-panel::before {
+                        content:""; position:absolute; left:-10px; top:50%;
+                        width:18px; height:18px; background:white;
+                        border:solid #dde4e4; border-width:0 0 1px 1px;
+                        transform:translateY(-50%) rotate(45deg);
+                    }
+                    #tr-cds .tr-art {
+                        position:relative; width:min(205px,78%); aspect-ratio:1;
+                        margin:0 auto 20px; background:#ecefed; border-radius:3px;
+                        box-shadow:1px 3px 4px #0002,4px 7px 13px #0002;
+                    }
+                    #tr-cds .tr-art img {
+                        display:block; width:100%; height:100%; margin:0;
+                        object-fit:contain; border-radius:3px; box-shadow:none;
+                    }
+                    #tr-cds .tr-art::after {
+                        content:""; position:absolute; inset:0; pointer-events:none;
+                        background:linear-gradient(90deg,#fff5,#0002 1%,#fff3 2%,transparent 4%);
+                        box-shadow:inset 0 0 0 1px #0002;
+                    }
+                    #tr-cds .tr-disc {
+                        position:absolute; inset:7%; border-radius:50%;
+                        background:radial-gradient(circle,#f4f5f5 10%,#889295 11%,var(--label) 12% 33%,#fff8 34%,transparent 35%),conic-gradient(#78888d,#fff,#b3d9de,#fff4d6,#abb5ba,#fff,#78888d);
+                        box-shadow:0 2px 4px #0003;
+                    }
+                    #tr-cds .tr-title { font-size:21px; font-weight:bold; line-height:1.4; }
+                    #tr-cds .tr-link {
+                        display:inline-block; color:var(--cd-color); font-size:13px;
+                        margin:8px 0 14px; text-decoration:underline; text-underline-offset:3px;
+                    }
+                    #tr-cds .tr-link:hover { color:#243b41; }
+                    #tr-cds .tr-text {
+                        border-top:1px solid #e3e9e9; padding-top:14px; min-height:6em;
+                        text-align:left; font-size:14px; white-space:pre-line; overflow-wrap:anywhere;
+                    }
+                    @media(max-width:768px) {
+                        #tr-cds { grid-template-columns:1fr; --cd-height:clamp(220px,36svh,300px); margin-top:12px; }
+                        #tr-cds .tr-slot { padding:0 2px; }
+                        #tr-cds .tr-case img { height:min(var(--cd-height),calc(245cqw - 250px)); }
+                        #tr-cds .tr-panel { margin:26px 0 0; padding:20px 16px; }
+                        #tr-cds .tr-panel::before { top:-10px; left:50%; transform:translateX(-50%) rotate(135deg); }
+                        #tr-cds .tr-art { width:min(150px,48vw); margin-bottom:14px; }
+                        #tr-cds .tr-title { font-size:18px; }
+                        #tr-cds .tr-text { font-size:13px; }
+                    }
+                    @media(prefers-reduced-motion:reduce) {
+                        #tr-cds .tr-case { transition:none; }
+                    }
+                    </style>
+
+                    <div id="tr-cds">
+                        <div class="tr-left">
+                            <div class="tr-rack" role="group" aria-label="サウンドトラックを選択"></div>
+                            <div class="tr-rail"></div>
+                            <div class="tr-hint">背表紙をクリックで詳細欄切り替え</div>
+                        </div>
+                        <div class="tr-panel">
+                            <div class="tr-info" aria-live="polite" aria-atomic="true">
+                                <div class="tr-art"></div>
+                                <div class="tr-title" role="heading" aria-level="3"></div>
+                                <a class="tr-link" target="_blank" rel="noopener noreferrer"></a>
+                                <div class="tr-text"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <script>
+                    (() => {
+                        const folder = "../images/parts/";
+                        // file は parts_tr_ と .webp の間の部分。説明欄は text を編集。
+                        const albums = [
+                            {
+                                file: "Splatune", title: "Splatune", color: "#f59e35",
+                                link: "https://www.kadokawa.co.jp/topics/2236/",
+                                label: "KADOKAWAの関連商品紹介",
+                                text: "初代『スプラトゥーン』のオリジナルサウンドトラック。シオカラーズの下積み時代や、OCTOTOOLによる“イカスツリー電波ジャック事件”に関する記載も。"
+                            },
+                            {
+                                file: "シオカライブ", title: "シオカライブ", color: "#f04bb4",
+                                link: "https://www.nintendo.com/jp/topics/article/e2378f94-2149-11e6-8360-063b7ac45a6d",
+                                label: "任天堂の紹介記事",
+                                text: "シオカラーズが幕張メッセで行った「シオカライブ」の音源を収めたライブ盤。『Splatune』未収録の楽曲も収録されている。"
+                            },
+                            {
+                                file: "Wet floor", title: "Wet Floor『Inkoming!』", color: "#5156da",
+                                link: "https://tower.jp/article/feature_item/2017/06/09/0701",
+                                label: "タワーレコードの紹介記事",
+                                text: "『スプラトゥーン2』の発売に先駆けて登場した、Wet FloorのファーストEP。人間界のWet Floor Shibuyaによるスタジオライブ音源も収録。"
+                            },
+                            {
+                                file: "Splatune2", title: "Splatune 2", color: "#60c765",
+                                link: "https://www.kadokawa.co.jp/topics/1375/",
+                                label: "KADOKAWAの紹介記事",
+                                text: "『スプラトゥーン2』のオリジナルサウンドトラック。Wet Floorやテンタクルズ イイダへのインタビュー記事も収録されている。"
+                            },
+                            {
+                                file: "OCTOTUNE", title: "Octotune", color: "#cc4d91",
+                                link: "https://www.kadokawa.co.jp/topics/2138/",
+                                label: "KADOKAWAの紹介記事",
+                                text: "『オクト・エキスパンション』の楽曲を中心に収録。こちらにはテンタクルズ ヒメへの20の質問や、アタリメ司令による「ハイカライブ」の実況が収録されている。"
+                            },
+                            {
+                                file: "テンタライブ", title: "テンタライブ", color: "#9d8b64",
+                                link: "https://www.kadokawa.co.jp/topics/3310/",
+                                label: "KADOKAWAの紹介記事",
+                                text: "テンタクルズ初の単独ライブ「テンタライブ」を収録。幕張メッセのステージで繰り広げられたヒメとイイダの掛け合いにも注目。"
+                            },
+                            {
+                                file: "Splatune3", title: "Splatune 3", color: "#c5e969",
+                                link: "https://www.nintendo.com/jp/topics/article/651c67be-a50c-45c6-a4e6-d90b3d894797",
+                                label: "任天堂の紹介記事",
+                                text: "『スプラトゥーン3』のオリジナルサウンドトラック。ホタル×イイダ×マンタローの音楽談義に加え、C-side ベイカのSNSでのつぶやきも晒されている。"
+                            },
+                            {
+                                file: "ORDERTUNE", title: "Ordertune", color: "#a9b9cc",
+                                link: "https://www.kadokawa.co.jp/topics/12324/",
+                                label: "KADOKAWAの紹介記事",
+                                text: "『サイド・オーダー』の楽曲をはじめ、『Splatune 3』の発売後に追加された楽曲も収録。ミズタが心動かされたトラックをチョイスした“DedFishのプレイリスト”も収録されている。"
+                            }
+                        ];
+
+                        const root = document.getElementById("tr-cds");
+                        const el = name => root.querySelector(".tr-" + name);
+                        const path = (album, suffix = "") => folder + "parts_tr_" + album.file + suffix + ".webp";
+                        let selected = -1;
+
+                        function select(index) {
+                            if (index === selected) return;
+                            const album = albums[index];
+                            buttons.forEach((btn,i) => btn.setAttribute("aria-pressed", String(i === index)));
+                            el("title").textContent = album.title;
+                            el("link").href = album.link;
+                            el("link").textContent = album.label + " ↗";
+                            el("text").textContent = album.text;
+
+                            const art = el("art");
+                            art.style.setProperty("--label", album.color);
+                            const cover = new Image();
+                            cover.alt = album.title + " ジャケット";
+                            cover.onerror = () => {
+                                const disc = document.createElement("div");
+                                disc.className = "tr-disc";
+                                disc.setAttribute("aria-label", "ジャケット未設定");
+                                disc.setAttribute("role", "img");
+                                cover.replaceWith(disc);
+                            };
+                            art.replaceChildren(cover);
+                            cover.src = path(album, "ジャケット");
+
+                            if (selected !== -1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                                const info = el("info");
+                                info.getAnimations().forEach(anim => anim.cancel());
+                                info.animate([{opacity:0.35,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}],
+                                            {duration:220,easing:"ease-out"});
+                            }
+                            selected = index;
+                        }
+
+                        const buttons = albums.map((album,i) => {
+                            const btn = document.createElement("button");
+                            btn.type = "button";
+                            btn.className = "tr-slot";
+                            btn.setAttribute("aria-label", album.title);
+                            const frame = document.createElement("span");
+                            frame.className = "tr-case";
+                            const spine = new Image();
+                            spine.alt = "";
+                            spine.draggable = false;
+                            spine.src = path(album);
+                            frame.append(spine);
+                            btn.append(frame);
+                            btn.addEventListener("click", () => select(i));
+                            el("rack").append(btn);
+                            return btn;
+                        });
+                        select(0);
+                    })();
+                    </script>
+                    <!-- サウンドトラック：ここまで -->
+
+                <hr class="brand-divider">
 
                 
             </div>

@@ -3475,3 +3475,16 @@ body {
     }
 
 }
+
+/* 本文画像の拡大表示 */
+
+.article-zoom {
+    cursor: zoom-in;
+    transition: filter 0.2s ease;
+}
+
+@media (hover: hover) {
+    .article-zoom:hover {
+        filter: brightness(1.08);
+    }
+}

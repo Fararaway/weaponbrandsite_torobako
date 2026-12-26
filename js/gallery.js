@@ -69,3 +69,102 @@ if (galleryCards.length > 0) {
     });
 
 }
+
+/* ========================================
+   本文画像のクリック拡大
+======================================== */
+
+function setupArticleZoom() {
+
+    const images = document.querySelectorAll(`
+        .brand-article figure img,
+        .article-photo-grid img,
+        .article-photo-single img,
+        .article-photo-double img,
+        .article-photo-pair img,
+        .article-photo-five img
+    `);
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "gallery-dialog";
+    dialog.setAttribute("aria-label", "画像の拡大表示");
+
+    dialog.innerHTML = `
+        <button type="button"
+                class="gallery-close"
+                aria-label="閉じる">×</button>
+        <img class="gallery-dialog-image" alt="">
+        <div class="gallery-dialog-caption"></div>
+    `;
+
+    document.body.appendChild(dialog);
+
+    const popupImage = dialog.querySelector(".gallery-dialog-image");
+    const popupCaption = dialog.querySelector(".gallery-dialog-caption");
+    const closeButton = dialog.querySelector(".gallery-close");
+
+    images.forEach(img => {
+
+        // 拡大対象から除外
+        if (img.closest(`
+            .brand-weapon-list,
+            .brand-weapon-panel,
+            .weapon-inline,
+            .brand-carousel,
+            .brand-gallery,
+            .gallery-card,
+            .no-zoom,
+            a,
+            button,
+            figcaption
+        `)) return;
+
+        img.classList.add("article-zoom");
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-haspopup", "dialog");
+
+        function openImage() {
+
+            const caption = img.closest("figure")
+                ?.querySelector("figcaption");
+
+            popupImage.src = img.currentSrc || img.src;
+            popupImage.alt = img.alt;
+
+            popupCaption.textContent =
+                caption?.textContent.trim() || "";
+
+            popupCaption.hidden = !popupCaption.textContent;
+
+            dialog.showModal();
+        }
+
+        img.addEventListener("click", openImage);
+
+        img.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openImage();
+            }
+        });
+    });
+
+    // 閉じるボタン
+    closeButton.addEventListener("click", () => {
+        dialog.close();
+    });
+
+    // 背景クリックで閉じる
+    dialog.addEventListener("click", event => {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupArticleZoom);
+} else {
+    setupArticleZoom();
+}

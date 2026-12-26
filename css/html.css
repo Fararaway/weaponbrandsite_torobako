@@ -3488,3 +3488,125 @@ body {
         filter: brightness(1.08);
     }
 }
+
+/* ========================================
+   画像拡大表示 スマホ対応
+======================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* ポップアップ本体 */
+    .gallery-dialog {
+        position: fixed;
+        inset: 0;
+
+        width: fit-content;
+        max-width: 96vw;
+        max-height: 90dvh;
+
+        margin: auto;
+        padding: 10px;
+
+        border: none;
+        border-radius: 10px;
+        background-color: #fff;
+
+        box-sizing: border-box;
+        overflow: auto;
+
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 背景 */
+    .gallery-dialog::backdrop {
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    /* 拡大画像 */
+    .gallery-dialog .gallery-dialog-image {
+        display: block;
+
+        width: auto;
+        height: auto;
+
+        max-width: calc(96vw - 20px);
+        max-height: 72dvh;
+
+        margin: 0 auto;
+
+        object-fit: contain;
+        border-radius: 5px;
+    }
+
+    /* キャプション */
+    .gallery-dialog .gallery-dialog-caption {
+        margin: 10px 0 3px;
+        padding: 0 5px;
+
+        font-size: 13px;
+        line-height: 1.6;
+        text-align: center;
+        color: #555;
+
+        overflow-wrap: anywhere;
+    }
+
+    /* 閉じるボタン */
+    .gallery-dialog .gallery-close {
+        position: static;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 44px;
+        height: 44px;
+
+        margin: 0 0 4px auto;
+        padding: 0;
+
+        border: none;
+        border-radius: 50%;
+        background: #f0f0f0;
+
+        font-size: 26px;
+        line-height: 1;
+        color: #444;
+
+        cursor: pointer;
+    }
+
+    /* タップ時の反応 */
+    .article-zoom:active,
+    .gallery-card:active {
+        filter: brightness(0.85);
+    }
+
+    /* 拡大中の背景スクロールを防止 */
+    html:has(.gallery-dialog[open]),
+    body:has(.gallery-dialog[open]) {
+        overflow: hidden;
+    }
+}
+
+/* スマホ横向き */
+@media screen and (max-height: 500px)
+              and (orientation: landscape)
+              and (pointer: coarse) {
+
+    .gallery-dialog {
+        max-width: 96vw;
+        max-height: 96dvh;
+        padding: 8px;
+    }
+
+    .gallery-dialog .gallery-dialog-image {
+        max-width: calc(96vw - 16px);
+        max-height: 70dvh;
+        object-fit: contain;
+    }
+
+    .gallery-dialog .gallery-dialog-caption {
+        font-size: 12px;
+        margin-top: 5px;
+    }
+}

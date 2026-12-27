@@ -1536,38 +1536,41 @@ body {
 }
 
 /* ----- 14. つり（brand14）：釣り糸・波紋 ----- */
-/* 釣り糸が伸びた後、波紋が拡大。0.7s は波紋の開始待ち時間。 */
+/* 糸が着水した瞬間に波紋を開始。解除時は両方とも即座に初期位置に戻す。 */
+.brand-card.brand14 {
+    --fishing-wait: 0.1s;
+    --fishing-drop: 0.6s;
+    --fishing-impact: calc(var(--fishing-wait) + var(--fishing-drop));
+}
 
 .brand-card.layer-card .fishing-line {
     opacity: 1;
     transform: none;
     clip-path: inset(0 0 94.2% 0);
-    transition: clip-path 0.6s linear;
+    transition: none;
 }
 
+.brand-card.layer-card .fishing-ripple {
+    opacity: 0;
+    transform: scale(0);
+    transform-origin: 74.5% 90.5%;
+    transition: none;
+}
+
+/* 表示するときだけ動かす。再ホバー時も上端から開始。 */
 .brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .fishing-line,
 .brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .fishing-line {
     transform: none;
     clip-path: inset(0 0 9% 0);
-    transition-delay: 0.1s; /* 開始までの待ち時間 */
-}
-
-/* ===== つり社：波紋 ===== */
-
-.brand-card.layer-card .fishing-ripple {
-    opacity: 0;
-    transform: scale(0); /* 初期位置・角度・倍率 */
-    transform-origin: 74.5% 90.5%; /* 回転・拡縮の中心（画像全体基準） */
-
-    transition: opacity 0.3s ease-out,
-        transform 0.5s ease-out;
+    transition: clip-path var(--fishing-drop) linear var(--fishing-wait);
 }
 
 .brand-card.layer-card:is(:hover:not(:where(.scroll-card-mode *)), .is-scroll-active) .fishing-ripple,
 .brand-card.layer-card:focus-within:not(:where(.scroll-card-mode *)) .fishing-ripple {
     opacity: 1;
-    transform: scale(1); /* 完成位置・角度・倍率 */
-    transition-delay: 0.7s; /* 開始までの待ち時間 */
+    transform: scale(1);
+    transition: opacity 0.3s ease-out var(--fishing-impact),
+                transform 0.5s ease-out var(--fishing-impact);
 }
 
 /* ----- 15. アロメ（brand15）：加速スライド ----- */

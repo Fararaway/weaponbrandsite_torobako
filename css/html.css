@@ -3610,3 +3610,455 @@ body {
         margin-top: 5px;
     }
 }
+
+/* another.css の配色を引き継ぐ */
+.story-list {
+    counter-reset: episode;
+    text-align: left;
+}
+.story-list > .story {
+    counter-increment: episode;
+    border: 1px solid var(--brand-border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+.story > summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px 14px 14px;
+    background: var(--brand-light);
+    color: var(--brand-dark);
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: bold;
+    list-style: none;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+.story > summary::-webkit-details-marker { display: none; }
+.story > summary::before {
+    content: counter(episode, decimal-leading-zero);
+    flex: none;
+    padding: 5px 11px;
+    background: white;
+    color: var(--brand-dark);
+    border-radius: 7px;
+    font: bold 16px/1.4 Arial, sans-serif;
+    letter-spacing: .05em;
+}
+.story > summary::after {
+    content: "";
+    margin-left: auto;
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform .22s;
+}
+.story[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.story[open] > summary {
+    background: var(--brand-color);
+    color: var(--brand-text);
+}
+@media (hover:hover) {
+    .story > summary:hover { background: var(--brand-border); }
+    .story[open] > summary:hover { background: var(--brand-hover); }
+}
+.story > summary:focus-visible { outline: 3px solid var(--brand-dark); outline-offset: -4px; }
+.story > .brand-article { margin: 0; padding: 20px; }
+.story > .brand-article > :first-child { margin-top: 0; }
+.story > .brand-article > :last-child { margin-bottom: 0; }
+@media (max-width:768px) {
+    .story > summary { font-size: 16px; gap: 10px; padding: 12px 15px 12px 10px; }
+    .story > summary::before { font-size: 14px; padding: 5px 8px; }
+    .story > .brand-article { padding: 14px; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .story > summary, .story > summary::after { transition: none; }
+}
+
+/* 記事内画像の拡大表示 */
+
+.article-photo-grid figure img {
+    cursor: zoom-in;
+}
+
+/* ==========================================================================
+   こぼれ話：自販機の分布一覧
+   ========================================================================== */
+
+/* ===== 開閉パネル ===== */
+
+.vending-panel {
+    margin: 25px 0;
+    border: 1px solid var(--brand-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: white;
+
+    /* メーカー別カラー */
+    --vending-a: #80639D;
+    --vending-b: #438076;
+}
+
+.vending-panel > summary {
+    padding: 12px 16px;
+    background-color: var(--brand-pale);
+    color: var(--brand-dark);
+    font-size: 16px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.vending-panel > summary:hover {
+    background-color: var(--brand-light);
+}
+
+.vending-panel[open] > summary {
+    background-color: var(--brand-light);
+    border-bottom: 1px solid var(--brand-border);
+}
+
+/* ===== パネル内部 ===== */
+
+.vending-content {
+    padding: 18px;
+    text-align: left;
+}
+
+/* ===== 自販機の凡例 ===== */
+
+.vending-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 28px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.vending-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ===== A・Bのアイコン ===== */
+
+.vending-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+
+    border-radius: 6px;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+/* じはんき */
+.vending-a {
+    background-color: var(--vending-a);
+}
+
+/* フカヒレ */
+.vending-b {
+    background-color: var(--vending-b);
+}
+
+/* AとBの両方がある場合 */
+
+.vending-both {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    color: #666666;
+    font-size: 14px;
+}
+
+/* 未登場 */
+
+.vending-none {
+    color: #767676;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* ===== 分布表 ===== */
+
+.vending-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    border: 1px solid var(--brand-border);
+    border-radius: 8px;
+    overflow: hidden;
+
+    font-size: 15px;
+    line-height: 1.7;
+    color: #333333;
+}
+
+/* 見出し */
+
+.vending-table th {
+    background-color: var(--brand-light);
+    color: var(--brand-dark);
+    padding: 10px 12px;
+    font-weight: bold;
+}
+
+/* 各セル */
+
+.vending-table td {
+    padding: 14px 12px;
+    vertical-align: middle;
+    border-top: 1px solid #dddddd;
+}
+
+/* 縦の区切り線 */
+
+.vending-table th + th,
+.vending-table td + td {
+    border-left: 1px solid #dddddd;
+}
+
+/* 初代・続編の列 */
+
+.vending-table th:nth-child(1),
+.vending-table td:nth-child(1) {
+    width: 16%;
+    text-align: center;
+}
+
+.vending-table th:nth-child(2),
+.vending-table td:nth-child(2) {
+    width: 20%;
+    text-align: center;
+}
+
+/* ステージ名の列 */
+
+.vending-table th:nth-child(3),
+.vending-table td:nth-child(3) {
+    text-align: left;
+}
+
+/* 一行おきに背景色を変更 */
+
+.vending-table tbody tr:nth-child(even) {
+    background-color: #FAF9FE;
+}
+
+/* 初代未登場との境目 */
+
+.vending-table tbody tr:nth-child(4) td {
+    border-top: 2px solid var(--brand-border);
+}
+
+/* ===== ステージ名の並び ===== */
+
+.vending-stages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.vending-stages span {
+    display: inline-block;
+    overflow-wrap: anywhere;
+}
+
+/* ===== スマホ対応 ===== */
+
+@media (max-width: 768px) {
+
+    .vending-panel > summary {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .vending-content {
+        padding: 10px 6px;
+    }
+
+    .vending-legend {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .vending-icon {
+        width: 23px;
+        height: 23px;
+        font-size: 14px;
+        border-radius: 5px;
+    }
+
+    .vending-table {
+        font-size: 13px;
+    }
+
+    .vending-table th,
+    .vending-table td {
+        padding: 10px 5px;
+    }
+
+    .vending-table th:nth-child(1),
+    .vending-table td:nth-child(1) {
+        width: 20%;
+    }
+
+    .vending-table th:nth-child(2),
+    .vending-table td:nth-child(2) {
+        width: 28%;
+    }
+
+    .vending-both {
+        gap: 2px;
+        font-size: 11px;
+        flex-wrap: wrap;
+    }
+
+    .vending-none {
+        font-size: 12px;
+    }
+
+    .vending-stages {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}
+
+/* ==========================================================================
+   自販機の分布一覧：ステージ別表示
+   ========================================================================== */
+
+/* ステージ名 */
+
+.vending-stage-table th:nth-child(1),
+.vending-stage-table td:nth-child(1) {
+    width: 56%;
+    text-align: left;
+    padding-left: 20px;
+}
+
+/* 初代 */
+
+.vending-stage-table th:nth-child(2),
+.vending-stage-table td:nth-child(2) {
+    width: 22%;
+    text-align: center;
+}
+
+/* 続編 */
+
+.vending-stage-table th:nth-child(3),
+.vending-stage-table td:nth-child(3) {
+    width: 22%;
+    text-align: center;
+}
+
+/* 各行の高さ */
+
+.vending-stage-table td {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* ステージ名の文字 */
+
+.vending-stage-table td:first-child {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* 以前の4行目固定の区切り線を解除 */
+
+.vending-stage-table tbody tr:nth-child(4) td {
+    border-top: 1px solid #dddddd;
+}
+
+/* 初代登場・未登場の境目 */
+
+.vending-stage-table tbody + tbody tr:first-child td {
+    border-top: 2px solid var(--brand-color);
+}
+
+/* マウスを乗せた行を強調 */
+
+@media (hover: hover) {
+
+    .vending-stage-table tbody tr:hover {
+        background-color: #EFECFF;
+    }
+
+}
+
+/* ===== スマホ対応 ===== */
+
+@media (max-width: 768px) {
+
+    .vending-stage-table th:nth-child(1),
+    .vending-stage-table td:nth-child(1) {
+        width: 49%;
+        padding-left: 8px;
+    }
+
+    .vending-stage-table th:nth-child(2),
+    .vending-stage-table td:nth-child(2) {
+        width: 21%;
+    }
+
+    .vending-stage-table th:nth-child(3),
+    .vending-stage-table td:nth-child(3) {
+        width: 30%;
+    }
+
+    .vending-stage-table td {
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+
+    .vending-stage-table .vending-icon {
+        width: 21px;
+        height: 21px;
+        font-size: 13px;
+        border-radius: 5px;
+    }
+
+    .vending-stage-table .vending-both {
+        gap: 1px;
+        font-size: 10px;
+    }
+
+    .vending-stage-table .vending-none {
+        font-size: 11px;
+    }
+
+}
+
+.vending-stage-table td .vending-none {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

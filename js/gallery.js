@@ -1,6 +1,8 @@
 // ギャラリーの拡大表示
 
-const galleryCards = document.querySelectorAll(".gallery-card");
+const galleryCards = document.querySelectorAll(
+    ".gallery-card, .article-photo-grid figure"
+);
 
 if (galleryCards.length > 0) {
 
@@ -33,7 +35,9 @@ if (galleryCards.length > 0) {
         card.addEventListener("click", () => {
 
             const image = card.querySelector("img");
-            const caption = card.querySelector(".gallery-caption");
+            const caption = card.querySelector(
+                        ".gallery-caption, figcaption"
+                    );
 
             largeImage.src = image.dataset.full || image.src;
             largeImage.alt = image.alt;

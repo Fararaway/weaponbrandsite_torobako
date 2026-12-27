@@ -4065,3 +4065,178 @@ body {
     white-space: normal;
     overflow-wrap: anywhere;
 }
+
+/* トップページ下部：更新履歴 */
+.site-updates {
+    margin: 20px;
+    border: 2px solid #222;
+    border-radius: 20px;
+    background: white;
+    color: #34313e;
+    overflow: hidden;
+}
+
+.site-updates > summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 17px 50px;
+    background: #eeeaff;
+    color: #51456f;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.site-updates > summary::-webkit-details-marker { display: none; }
+
+.site-updates > summary::after {
+    content: "＋";
+    position: absolute;
+    right: 22px;
+}
+
+.site-updates[open] > summary::after { content: "−"; }
+.site-updates > summary:hover { background: #e3dcff; }
+.site-updates > summary:focus-visible { outline: 3px solid #68538f; outline-offset: -5px; }
+
+.site-updates article {
+    margin: 0 24px;
+    padding: 18px 0;
+    text-align: left;
+}
+
+.site-updates article + article { border-top: 1px solid #e4def4; }
+.site-updates h3 { margin: 0 0 12px; color: #51456f; font-size: 16px; }
+.site-updates ul { margin: 0; padding: 0; list-style: none; }
+
+.site-updates li {
+    display: grid;
+    grid-template-columns: 4em minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.site-updates li + li { margin-top: 10px; }
+
+.site-updates li > span {
+    background: #eeeaff;
+    color: #58447f;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 0.88em;
+    font-weight: bold;
+    padding: 2px 0;
+}
+
+.site-updates a { color: #60478e; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 768px) {
+    .site-updates { margin: 10px 0; border-radius: 16px; }
+    .site-updates > summary { font-size: 17px; padding: 14px 42px; }
+    .site-updates > summary::after { right: 16px; }
+    .site-updates article { margin: 0 14px; padding: 14px 0; }
+    .site-updates li { font-size: 14px; gap: 8px; }
+}
+
+/* トロバコ｜トップページのフッター（css/html.css の末尾に追加） */
+.tb-footer {
+    margin-top: 36px;
+    border-top: 1px solid #cec6e6;
+    background: #eeeafb;
+    color: #534e64;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: left;
+}
+.tb-footer-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 32px 24px 18px;
+}
+.tb-footer-links {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px;
+}
+.tb-footer-links > a {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+    font-size: 13px;
+}
+.tb-footer-links > a + a {
+    border-left: 1px solid #cec6e6;
+    padding-left: 32px;
+}
+.tb-footer-links img {
+    display: block;
+    flex: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px #d5cde9;
+}
+.tb-footer-links strong {
+    display: block;
+    font-size: 16px;
+    color: #413658;
+}
+.tb-footer .tb-account {
+    display: block;
+    color: #60458c;
+    font-weight: bold;
+    margin: 1px 0 3px;
+}
+.tb-footer-links a:hover .tb-account,
+.tb-footer summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tb-footer :is(a, summary):focus-visible { outline: 2px solid #66468f; outline-offset: 4px; }
+.tb-footer-notes {
+    margin: 25px 0 5px;
+    padding-top: 18px;
+    border-top: 1px solid #cec6e6;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.95;
+}
+.tb-footer p { margin: 0; }
+.tb-footer summary {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 10px 4px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #59417c;
+    font-weight: bold;
+}
+.tb-policy {
+    max-width: 780px;
+    margin: 4px auto 12px;
+    padding: 20px 24px;
+    background: #ffffffbf;
+    border-radius: 14px;
+}
+.tb-policy h3 { font-size: 15px; color: #413658; margin: 0 0 6px; }
+.tb-policy p + h3 { margin-top: 18px; }
+.tb-policy p + p { margin-top: 8px; }
+.tb-policy a { color: #59417c; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 768px) {
+    .tb-footer { margin-top: 24px; }
+    .tb-footer-inner { padding: 22px 16px 12px; }
+    .tb-footer-links { grid-template-columns: 1fr; gap: 16px; }
+    .tb-footer-links > a { gap: 12px; align-items: flex-start; }
+    .tb-footer-links > a + a { padding: 16px 0 0; border-left: 0; border-top: 1px solid #cec6e6; }
+    .tb-footer-links img { width: 48px; height: 48px; margin-top: 3px; }
+    .tb-footer-notes { text-align: left; margin-top: 18px; }
+    .tb-footer-notes p + p { margin-top: 8px; }
+    .tb-policy { padding: 16px; }
+}

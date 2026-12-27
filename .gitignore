@@ -1,0 +1,10 @@
+# 制作中のメーカー個別ページ
+/brands/*_test.html
+
+# 制作中のメーカー画像フォルダ
+/images/brandpages/*_test/
+
+# その他の制作途中の画像
+/images/**/*_test.webp
+/images/**/*_test.png
+/images/**/*_test.jpg

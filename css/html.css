@@ -640,6 +640,7 @@ body {
 }
 
 /* ハイドロ */
+.weapon-brand-link[href="brands/brand3.html"],
 .brand-page[data-brand="3"] {
     --brand-color: #D8BA4F;
     --brand-text-color: #78641F;
